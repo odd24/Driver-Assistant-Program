@@ -1,0 +1,10 @@
+# G520 R716 固件的内核 DC 检测
+
+- project_id: mt8391-main。2026-11-27 离线核对。目标为 MT8391/MT8189 G520，样本为 \\192.168.16.22\firmware\MT8391-16.0\G520\MT8391_A16_R716_OTA_AUTO_userdebug_20260903-1522。
+- 包内 system_a 的 build.prop 为 Android 16/API 36、BP2A.250605.031.A3、mp5V432，vendor_a 为 Android 14/API 34、UP1A.231005.007、mp5V7134。模块 vermagic 为 6.1.145-android14-11-maybe-dirty。R716 源码提交未映射，当前 SDK 的 board-power 接口属于另一套实现。设备身份和运行中的 DTBO 未验证。
+- 核对了原始包与离线样本的 dtbo.img、vendor_boot.img SHA256。vendor_boot 基础 DTB 将 odm 解析为 /odm、pio 为 /soc/pinctrl@10005000。4 个 DTBO 表项中仅 index/id 0 包含 elink,dccharger 和 elink,intdev，fragment@0 挂在 odm。select-gpios 为 GPIO121，select_flag=0x8，select_debounce=0xfa00。dccharger_init 把 GPIO126、121、122 配为 GPIO 输入上拉，只有 GPIO121 绑定到该 DC 检测回调。led-supply 指向 GPIO172 高有效、标称 1.8 V 的 dccharger_led 固定 regulator。
+- vendor_dlkm_a/lib/modules/modules.load 第 95、97 行列出 dccharger.ko 和 intdev.ko。dccharger.ko SHA256 8BA71C2D899EC7D0BD85B05C226A6E4574A7D99CF82F06DA5DFDEE7ADAC5CEB8，intdev.ko SHA256 2088C6B28FA0F45E85A66D0738118EB0D8BE2D173525A5562D37D2175D3FDCCD。vendor_boot ramdisk 的 modules.load 第 128 行列出 utils.ko。vendor_a/etc/init/hw/init.ecommon.rc 在 sys.boot_completed=1 后向 sysfsctrl 写 elink0001，intdev 监听开机完成通知并初始化输入设备与 IRQ。
+- ELF 重定位和 ARM64 指令核对：dccharger_probe 注册 select、键值 0x292 和 0x293。select 初始为低电平触发。select_eint_handler 暂停 IRQ 并排 workqueue。utils 的 efirq_init 对非零 select_debounce 走软件消抖路径并设为 20 ms。efirq_get_value 先读一次原始电平，再以 20 ms 间隔连续复读五次，一致时名义确认窗约 100 ms，发生变化则以新值重新确认。select_work_handler 首次过滤无效触发，确认后切换到相反电平触发，再调回调并恢复 IRQ。
+- dccharger_callback2 仅处理 select。低电平记录 dc2 in，调用 regulator_enable，向 elink_intdev 发送 EV_KEY 658 的 1、0 和 SYN_REPORT。高电平记录 dc2 out，关闭 regulator，发 EV_KEY 659 的 1、0 和 SYN_REPORT。regulator 调用失败只记录错误，仍发送事件。native_show 格式为 dccharger:dc2 in 或 dccharger:dc2 out，取 intdev 保存的状态。此回调直接控制的电源对象是指示灯 regulator。未进一步验证通用 sysfsctrl 的读回选择器。
+- 更新说明第 297 行记录移除 DC1 中断触发和键值上报。包内 DTBO 和回调符合该记录。GPIO126/122 仍在初始化组，设备树 pinctrl 设置本身不能证明仍有 DC1 插拔上报。
+- 离线核对通过。没有源码修改、构建、刷机或目标板插拔验证。设备侧最小复核为上电后读取 elink_intdev 输入事件和 dccharger 回调日志，分别插入、拔出并对照 GPIO121 和 GPIO172。没有新增或更新 Skill。

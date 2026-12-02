@@ -1,0 +1,1492 @@
+设备身份
+16
+36
+14
+34
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+Linux localhost 6.1.145-android14-11-gde1f86d44945 #1 SMP PREEMPT Thu Jan  1 00:00:00 UTC 1970 aarch64 Toybox
+
+Framework
+  mWakefulness=Asleep
+  mHalAutoSuspendModeEnabled=true
+  mHoldingWakeLockSuspendBlocker=false
+  mHoldingDisplaySuspendBlocker=false
+Wake Locks: size=0
+
+USB
+      configured=true
+      kernel_state=CONFIGURED
+        power_role=sink
+        data_role=device
+            power_role=sink
+            data_role=device
+
+内核快照
+[s2idle]
+/sys/power/suspend_stats/fail:0
+/sys/power/suspend_stats/success:1
+0.396815154 191.223369626
+ssusb.wakelock	1		1		0		0		285298		285298		285298		32862		0
+
+复采
+ssusb.wakelock	1		1		0		0		312297		312297		312297		32862		0
+1
+1
+0x0
+48 type_c_port0-IRQ
+lrwxrwxrwx 1 root root 0 2010-01-01 00:01 /sys/bus/i2c/devices/5-004e/driver -> ../../../../../../bus/i2c/drivers/rt1711h
+lrwxrwxrwx 1 root root 0 2010-01-01 00:01 /sys/bus/i2c/devices/6-005d/driver -> ../../../../../../bus/i2c/drivers/gtx8_i2c
+
+内核时间线
+[   32.008717] gtx8_i2c 6-005d: [GTP-INF] goodix_ts_mtk_drm_notifier_callback IN, MTK_DISP_EARLY_EVENT_BLANK
+[   32.010019] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   32.010743] gtx8_i2c 6-005d: [GTP-INF] Irq disabled
+[   32.011497] gtx8_i2c 6-005d: [GTP-INF] esd off
+[   32.012160] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   32.120461] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[   32.121180] gtx8_i2c 6-005d: [GTP-INF] goodix_ts_mtk_drm_notifier_callback OUT
+[   32.183740] gtx8_i2c 6-005d: [GTP-INF] goodix_ts_mtk_drm_notifier_callback IN, MTK_DISP_EVENT_BLANK
+[   32.184995] gtx8_i2c 6-005d: [GTP-INF] goodix_ts_mtk_drm_notifier_callback OUT
+[   32.419357] PM: suspend entry (s2idle)
+[   32.479402] gtx8_i2c 6-005d: [GTP-INF] system PM suspend callback
+[   32.562368] [name:spm&][SPM] Suspended for 191.211 seconds
+[   32.608648] gtx8_i2c 6-005d: [GTP-INF] system PM resume callback
+[   32.610542] gtx8_i2c 6-005d: [GTP-INF] system wake irq:48, touch irq:112
+[   32.611473] gtx8_i2c 6-005d: [GTP-INF] Resume start
+[   32.612175] gtx8_i2c 6-005d: [GTP-INF] warnning: irq deepth inbalance!
+[   32.613092] gtx8_i2c 6-005d: [GTP-INF] Device power on
+[   32.737537] gtx8_i2c 6-005d: [GTP-INF] device connected
+[   32.738316] gtx8_i2c 6-005d: [GTP-INF] Irq enabled
+[   32.739837] gtx8_i2c 6-005d: [GTP-INF] esd on
+[   32.739839] gtx8_i2c 6-005d: [GTP-INF] Resume end
+[   32.837813] Resume caused by IRQ 48, type_c_port0-IRQ
+[   32.947610] PM: suspend exit
+[   33.252315] android_work: sent uevent USB_STATE=CONNECTED
+[   33.739429] android_work: sent uevent USB_STATE=CONFIGURED
+
+SPM
+[   32.419357] PM: suspend entry (s2idle)
+[   32.562368] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 6265622, r13 = 0x80001ac0, debug_flag
+ = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 |
+ 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv 
+= 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x180030, sw_flag = 0x80060 0x60
+00100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0xb451f22f, wlk_cntcv_h = 0x0, 26M_off_pct 
+= 99, vcore_off_pct = 0
+[   32.562368] [name:spm&][SPM] Suspended for 191.211 seconds
+[   32.947610] PM: suspend exit
+[   33.739429] android_work: sent uevent USB_STATE=CONFIGURED
+
+## 第二次 ADB 回捞
+[    3.016015] rt1711h 5-004e: HUSB311 chip ID = 0x0000
+[    3.020549] rt1711h 5-004e: rt1711_tcpcdev_init
+[    3.026788] rt1711h 5-004e: PD_REV20
+[    3.027636] rt1711h 5-004e: rt1711_init_alert name = type_c_port0, gpio = 308
+[    3.028630] rt1711h 5-004e: rt1711_init_alert IRQ number = 48
+[    5.434679] accdet mic_vol=8, plugout_deb=1 mic_mode=2 eint_pol=8
+[    8.852112] gtx8_i2c 6-005d: [GTP-INF] get irq-gpio[372] from dt
+[    8.856174] gtx8_i2c 6-005d: [GTP-INF] GPIO setup,reset-gpio:315, irq-gpio:372
+[    8.858667] gtx8_i2c 6-005d: [GTP-INF] Device power on
+[    9.085172] gtx8_i2c 6-005d: [GTP-INF] IRQ:112,flags:2
+[    9.086154] gtx8_i2c 6-005d: [GTP-INF] success register irq
+[   14.058464] [name:spm&] Pending Wakeup Sources: WLAN interrupt disp_crtc0_wakelock 
+[   19.178601] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   24.300784] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   29.455109] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   29.825246] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   29.826025] gtx8_i2c 6-005d: [GTP-INF] Irq disabled
+[   29.827401] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   29.933699] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[   30.227516] PM: suspend entry (s2idle)
+[   30.290425] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   30.291810] gtx8_i2c 6-005d: [GTP-INF] system PM suspend callback
+[   30.303667] rt1711h 5-004e: rt1711_suspend irq_gpio = 1
+[   30.372388] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   30.376350] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   30.382657] [name:spm&][lpm_suspend_s2idle_prompt:126] - suspend enter
+[   30.382657] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 61490, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x100030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x2653685c, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[   30.382657] [name:spm&][SPM] Suspended for 1.876 seconds
+[   30.429286] rt1711h 5-004e: rt1711_resume irq_gpio = 1
+[   30.442619] gtx8_i2c 6-005d: [GTP-INF] system PM resume callback
+[   30.444246] gtx8_i2c 6-005d: [GTP-INF] system wake irq:235, touch irq:112
+[   30.446755] gtx8_i2c 6-005d: [GTP-INF] Resume start
+[   30.448295] gtx8_i2c 6-005d: [GTP-INF] warnning: irq deepth inbalance!
+[   30.450072] gtx8_i2c 6-005d: [GTP-INF] Device power on
+[   30.577162] gtx8_i2c 6-005d: [GTP-INF] Irq enabled
+[   30.578633] gtx8_i2c 6-005d: [GTP-INF] Resume end
+[   30.701031] Resume caused by IRQ 273, mtk-pmic-keys
+[   30.705328] Resume caused by IRQ 275, mtk-pmic-keys
+[   30.792979] [name:spm&][SPM] suspend end 2026-09-11 11:53:52.470053 UTC;android time 2026-09-11 11:53:52.470053
+[   30.796288] PM: suspend exit
+[   34.097143] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   34.097937] gtx8_i2c 6-005d: [GTP-INF] Irq disabled
+[   34.099314] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   34.209673] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[   34.751094] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   35.872154] gtx8_i2c 6-005d: [GTP-INF] Resume start
+[   35.874211] gtx8_i2c 6-005d: [GTP-INF] warnning: irq deepth inbalance!
+[   35.882501] gtx8_i2c 6-005d: [GTP-INF] Device power on
+[   36.008001] gtx8_i2c 6-005d: [GTP-INF] Irq enabled
+[   36.011471] gtx8_i2c 6-005d: [GTP-INF] Resume end
+[   39.914964] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   45.236715] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   50.755269] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   55.787272] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   60.907382] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   66.386038] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   71.418255] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   77.459441] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   83.510829] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   88.555131] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[   94.595916] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[  100.026960] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock 
+[  100.504605] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[  100.505331] gtx8_i2c 6-005d: [GTP-INF] Irq disabled
+[  100.506760] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[  100.613764] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[  100.834256] PM: suspend entry (s2idle)
+[  100.885533] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[  100.886847] gtx8_i2c 6-005d: [GTP-INF] system PM suspend callback
+[  100.893746] rt1711h 5-004e: rt1711_suspend irq_gpio = 1
+[  100.958462] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[  100.961577] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[  100.966957] [name:spm&][lpm_suspend_s2idle_prompt:126] - suspend enter
+[  100.966957] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 163309, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x6666660 0x33 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x100030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x60e3bae4, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[  100.966957] [name:spm&][SPM] Suspended for 4.983 seconds
+[  100.967071] PM: PM: Pending Wakeup Sources: [timerfd] [timerfd] 
+[  101.003437] rt1711h 5-004e: rt1711_resume irq_gpio = 1
+[  101.013068] gtx8_i2c 6-005d: [GTP-INF] system PM resume callback
+[  101.014973] gtx8_i2c 6-005d: [GTP-INF] system wake irq:235, touch irq:112
+[  101.015913] gtx8_i2c 6-005d: [GTP-INF] Resume start
+[  101.016615] gtx8_i2c 6-005d: [GTP-INF] warnning: irq deepth inbalance!
+[  101.017521] gtx8_i2c 6-005d: [GTP-INF] Device power on
+[  101.141057] gtx8_i2c 6-005d: [GTP-INF] Irq enabled
+[  101.142401] gtx8_i2c 6-005d: [GTP-INF] Resume end
+[  101.244603] Resume caused by IRQ 256, mt6397-rtc
+[  101.333470] [name:spm&][SPM] suspend end 2026-09-11 11:55:08.6190 UTC;android time 2026-09-11 11:55:08.6190
+[  101.334791] PM: suspend exit
+[  101.435734] PM: suspend entry (s2idle)
+[  101.473242] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[  101.474485] gtx8_i2c 6-005d: [GTP-INF] system PM suspend callback
+[  101.475340] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[  101.476056] gtx8_i2c 6-005d: [GTP-INF] Irq disabled
+[  101.477406] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[  101.589573] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[  101.594728] rt1711h 5-004e: rt1711_suspend irq_gpio = 1
+[  101.658459] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[  101.661030] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[  101.666048] [name:spm&][lpm_suspend_s2idle_prompt:126] - suspend enter
+[  101.666048] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 343556, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x180030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x69907fca, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[  101.666048] [name:spm&][SPM] Suspended for 10.484 seconds
+[  101.666118] PM: PM: Pending Wakeup Sources: [timerfd] 
+[  101.699565] rt1711h 5-004e: rt1711_resume irq_gpio = 0
+[  101.700738] gtx8_i2c 6-005d: [GTP-INF] system PM resume callback
+[  101.700742] gtx8_i2c 6-005d: [GTP-INF] system wake irq:48, touch irq:112
+[  101.700745] gtx8_i2c 6-005d: [GTP-INF] Resume start
+[  101.700748] gtx8_i2c 6-005d: [GTP-INF] warnning: irq deepth inbalance!
+[  101.700751] gtx8_i2c 6-005d: [GTP-INF] Device power on
+[  101.824725] gtx8_i2c 6-005d: [GTP-INF] Irq enabled
+[  101.826062] gtx8_i2c 6-005d: [GTP-INF] Resume end
+[  101.969384] Resume caused by IRQ 48, type_c_port0-IRQ
+[  102.073708] [name:spm&][SPM] suspend end 2026-09-11 11:55:19.242675 UTC;android time 2026-09-11 11:55:19.242675
+[  102.075073] PM: suspend exit
+[  102.333697] android_work: sent uevent USB_STATE=CONNECTED
+[  102.374620] android_work: sent uevent USB_STATE=CONFIGURED
+[  102.689687] android_work: sent uevent USB_STATE=DISCONNECTED
+[  102.738200] android_work: sent uevent USB_STATE=CONNECTED
+[  102.794808] android_work: sent uevent USB_STATE=CONFIGURED
+[  102.835051] android_work: sent uevent USB_STATE=DISCONNECTED
+[  103.228460] android_work: sent uevent USB_STATE=CONNECTED
+[  103.390459] android_work: sent uevent USB_STATE=DISCONNECTED
+[  103.414517] android_work: sent uevent USB_STATE=CONNECTED
+[  103.502264] android_work: sent uevent USB_STATE=CONFIGURED
+3
+0
+3
+0.530450616 10.496200000
+48 type_c_port0-IRQ
+ssusb.wakelock	1		1		0		0		3052		3052		3052		101961		0
+  mWakefulness=Asleep
+  mLastSleepReason=timeout
+  mHoldingWakeLockSuspendBlocker=false
+  mHoldingDisplaySuspendBlocker=false
+Wake Locks: size=0
+
+Framework
+      showing=true
+        mIsShowing=true
+  mLastWakeTime=34373 (87160 ms ago)
+  mLastSleepTime=100240 (21293 ms ago)
+  mLastSleepReason=timeout
+  mLastGlobalWakeTimeRealtime=36265 (85269 ms ago)
+  mLastGlobalSleepTimeRealtime=102129 (19405 ms ago)
+09-11 11:53:37.959  1028  1376 I wm_set_resumed_activity: [0,com.android.settings/.FallbackHome,realStartActivityLocked - onActivityStateChanged]
+09-11 11:53:38.506  1028  1046 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+09-11 11:53:39.337  1028  1056 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,realStartActivityLocked - onActivityStateChanged]
+09-11 11:53:58.706  1028  1462 I wm_set_keyguard_shown: [0,1,0,1,0,keyguardGoingAway]
+09-11 11:53:58.712  1028  1462 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,resumeTopActivity - onActivityStateChanged]
+09-11 11:53:58.782  1028  1462 I wm_set_keyguard_shown: [0,0,0,1,0,setKeyguardShown]
+09-11 11:53:58.807  1028  1462 I wm_set_keyguard_occluded: [0,0,0,setOccluded]
+09-11 11:53:58.843  1325  1325 I sysui_keyguard: [0,0]
+09-11 11:55:08.012  1028  1047 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+139.05 858.14
+
+面板及外设摘录
+[   30.306969] es7210_i2c_suspend,es7210->dev_id=1
+[   30.337672] es7210_i2c_suspend,es7210->dev_id=0
+[   30.360296] xhci-mtk-p1 11260000.usb3: xhci_hwrscs_req timeout, spm_ctrl=0x80000020, value=0x0
+[   30.438222] xhci-mtk-p1 11260000.usb3: xhci_hwrscs_req timeout, spm_ctrl=0x80000000, value=0x0
+[   30.905658] panel-edp soc:panel@1: HKC power on: GPIO75/17=1
+[   34.211407] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   34.389262] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   35.693742] panel-edp soc:panel@1: HKC power on: GPIO75/17=1
+[   35.825703] panel-edp soc:panel@1: HKC backlight on: GPIO78/76=1, link trained
+[  100.615512] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[  100.789904] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[  100.896974] es7210_i2c_suspend,es7210->dev_id=1
+[  100.921839] es7210_i2c_suspend,es7210->dev_id=0
+[  100.947886] xhci-mtk-p1 11260000.usb3: xhci_hwrscs_req timeout, spm_ctrl=0x80000020, value=0x0
+[  101.022551] xhci-mtk-p1 11260000.usb3: xhci_hwrscs_req timeout, spm_ctrl=0x80000000, value=0x0
+[  101.597998] es7210_i2c_suspend,es7210->dev_id=1
+[  101.625702] es7210_i2c_suspend,es7210->dev_id=0
+[  101.648364] xhci-mtk-p1 11260000.usb3: xhci_hwrscs_req timeout, spm_ctrl=0x80000020, value=0x0
+[  101.735215] xhci-mtk-p1 11260000.usb3: xhci_hwrscs_req timeout, spm_ctrl=0x80000000, value=0x0
+
+## 第三次 ADB 回捞
+[d]
+[   29.959065] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   29.961219] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   30.074325] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   30.252558] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   30.370090] PM: suspend entry (s2idle)
+[   30.513564] [name:spm&][SPM] suspend wake up by  R12_SPM_CPU_WAKEUPEVENT_B, timer_out = 0, r13 = 0x80001ac0, debug_flag = 0x10000000 0x2, r12 = 0x10000000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x7f0030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18f60000, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x0 0x0 | 0xffffffff 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x848a955, wake_misc = 0x0, sw_flag = 0x80000 0x0, b_sw_flag = 0x80000 0x0, clk_settle = 0x60fe, wlk_cntcv_l = 0x1ea803b5, wlk_cntcv_h = 0x0, 26M_off_pct = 0, vcore_off_pct = 0
+[   30.513564] [name:spm&][SPM] Suspended for 0.000 seconds
+[   30.928040] PM: suspend exit
+[   31.028999] PM: suspend entry (s2idle)
+[   31.069402] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   31.071476] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   31.262190] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 1369890, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x7f0030 0x0 0x0 0x0 | 0xfafafa 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18f60800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x848a955, wake_misc = 0x100030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x3fa37e57, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[   31.262190] [name:spm&][SPM] Suspended for 41.805 seconds
+[   31.542449] Resume caused by IRQ 273, mtk-pmic-keys
+[   31.542455] Resume caused by IRQ 275, mtk-pmic-keys
+[   31.652761] PM: suspend exit
+[   35.685524] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   35.687918] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   35.798119] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   35.980052] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   36.005759] PM: suspend entry (s2idle)
+[   36.131236] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 743400, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x100030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x54ffe229, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[   36.131236] [name:spm&][SPM] Suspended for 22.686 seconds
+[   36.419793] Resume caused by IRQ 273, mtk-pmic-keys
+[   36.419799] Resume caused by IRQ 275, mtk-pmic-keys
+[   36.514065] PM: suspend exit
+[   49.702707] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   49.704881] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   49.812270] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   49.994388] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   50.757173] PM: suspend entry (s2idle)
+[   50.884159] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 514523, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18f60800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x840a955, wake_misc = 0x180030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x6c9b642c, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[   50.884159] [name:spm&][SPM] Suspended for 15.701 seconds
+[   51.162357] Resume caused by IRQ 48, type_c_port0-IRQ
+[   51.277737] PM: suspend exit
+[   51.664252] android_work: sent uevent USB_STATE=CONNECTED
+[   51.738820] android_work: sent uevent USB_STATE=CONFIGURED
+[   54.000626] android_work: sent uevent USB_STATE=DISCONNECTED
+[   54.044184] android_work: sent uevent USB_STATE=CONNECTED
+[   54.087426] android_work: sent uevent USB_STATE=CONFIGURED
+[   54.155828] android_work: sent uevent USB_STATE=DISCONNECTED
+[   54.524887] android_work: sent uevent USB_STATE=CONNECTED
+[   54.577660] android_work: sent uevent USB_STATE=CONFIGURED
+
+
+[f]
+List of devices attached
+0123456789ABCDEF       device product:vnd_aiot8391p2_64_bsp model:aiot8391p2_64_bsp device:aiot8391p2_64_bsp transport_id:80
+
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+34
+6.1.145-android14-11-gde1f86d44945
+147.75 435.94
+09-11 11:42:44.742  1045  1138 I wm_set_resumed_activity: [0,com.android.settings/.FallbackHome,realStartActivityLocked - onActivityStateChanged]
+09-11 11:42:44.918  1045  1075 I screen_toggled: 1
+09-11 11:42:45.244  1045  1502 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+09-11 11:42:46.129  1045  1075 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,realStartActivityLocked - onActivityStateChanged]
+09-11 11:42:56.623  1045  1045 I screen_toggled: 0
+09-11 11:43:39.843  1045  1045 I screen_toggled: 1
+09-11 11:43:43.860  1045  1045 I screen_toggled: 0
+09-11 11:44:07.402  1045  1045 I screen_toggled: 1
+09-11 11:44:10.228  1045  1506 I wm_set_keyguard_shown: [0,1,0,1,0,keyguardGoingAway]
+09-11 11:44:10.231  1045  1506 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,resumeTopActivity - onActivityStateChanged]
+09-11 11:44:10.309  1045  1899 I wm_set_keyguard_shown: [0,0,0,1,0,setKeyguardShown]
+09-11 11:44:20.572  1045  1045 I screen_toggled: 0
+09-11 11:44:20.591  1045  1506 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+  mWakefulness=Asleep
+  mLastSleepTime=49177 (18486 ms ago)
+  mLastSleepReason=power_button
+Wake Locks: size=0
+4
+0
+3
+
+
+[logs]
+[   30.074325] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   30.252558] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   30.400665] [scp_dvfs]: [SCP] [mt_scp_dump_sleep_count:2346] - scp_sleep_cnt_0 = 284
+[   30.426431] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   30.435441] rt1711h 5-004e: rt1711_suspend irq_gpio = 1
+[   30.438660] es7210_i2c_suspend,es7210->dev_id=1
+[   30.464467] es7210_i2c_suspend,es7210->dev_id=0
+[   30.500989] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   30.503482] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   30.567021] es7210_i2c_resume,es7210->dev_id=0
+[   30.567219] es7210_i2c_resume,es7210->dev_id=1
+[   30.570307] es7210_resume_work
+[   30.571338] rt1711h 5-004e: rt1711_resume irq_gpio = 1
+[   30.577779] es7210 resume
+[   30.834052] [scp_dvfs]: [SCP] [mt_scp_dump_sleep_count:2346] - scp_sleep_cnt_0 = 288
+[   30.847672] snd_soc_acm8625p(OE)
+[   30.849166] snd_soc_es7210(OE)
+[   31.042648] [scp_dvfs]: [SCP] [mt_scp_dump_sleep_count:2346] - scp_sleep_cnt_0 = 291
+[   31.067304] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   31.187704] rt1711h 5-004e: rt1711_suspend irq_gpio = 1
+[   31.190917] es7210_i2c_suspend,es7210->dev_id=1
+[   31.218548] es7210_i2c_suspend,es7210->dev_id=0
+[   31.254720] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   31.257097] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   31.295541] es7210_i2c_resume,es7210->dev_id=0
+[   31.296197] es7210_i2c_resume,es7210->dev_id=1
+[   31.298461] es7210_resume_work
+[   31.298474] rt1711h 5-004e: rt1711_resume irq_gpio = 1
+[   31.304392] es7210 resume
+[   31.543255] [scp_dvfs]: [SCP] [mt_scp_dump_sleep_count:2346] - scp_sleep_cnt_0 = 296
+[   31.742388] panel-edp soc:panel@1: HKC power on: GPIO75/17=1
+[   31.882397] panel-edp soc:panel@1: HKC backlight on: GPIO78/76=1, link trained
+[   31.909628] [consys_get_co_clock_type_mt8189] conf->tcxo_gpio=0 conn_hw_env.tcxo_support=0, 26M co-clock
+[   35.798119] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   35.980052] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   36.028620] [scp_dvfs]: [SCP] [mt_scp_dump_sleep_count:2346] - scp_sleep_cnt_0 = 400
+[   36.052991] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   36.060336] rt1711h 5-004e: rt1711_suspend irq_gpio = 1
+[   36.063508] es7210_i2c_suspend,es7210->dev_id=1
+[   36.090542] es7210_i2c_suspend,es7210->dev_id=0
+[   36.123508] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   36.126097] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   36.174824] es7210_i2c_resume,es7210->dev_id=0
+[   36.174833] es7210_i2c_resume,es7210->dev_id=1
+[   36.176876] es7210_resume_work
+[   36.177514] rt1711h 5-004e: rt1711_resume irq_gpio = 1
+[   36.180487] es7210 resume
+[   36.409055] snd_soc_acm8625p(OE)
+[   36.420447] [scp_dvfs]: [SCP] [mt_scp_dump_sleep_count:2346] - scp_sleep_cnt_0 = 404
+[   36.610381] panel-edp soc:panel@1: HKC power on: GPIO75/17=1
+[   36.734450] panel-edp soc:panel@1: HKC backlight on: GPIO78/76=1, link trained
+[   36.761636] [consys_get_co_clock_type_mt8189] conf->tcxo_gpio=0 conn_hw_env.tcxo_support=0, 26M co-clock
+[   40.583361] init 29: ReapLogF PropSet [debug.tracing.battery_stats.audio]=[0]104237 Done
+[   40.671259] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[   40.672901] mt8189-audio 11050000.mt8189-afe-pcm: mtk_afe_fe_hw_free(), DL2, use_adsp_share_mem 0, using_sram 0, use_dram_only 1, dma_addr 0x00000000f81c0000, dma_area 000000008ad35164, dma_bytes 0x1000, vow_barge_in_enable 0
+[   40.679879] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x8,id=39
+[   40.681166] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_gpio_select(),gpio type 18
+[   40.682301] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x8
+[   40.683558] mt8189-audio 11050000.mt8189-afe-pcm: mtk_apll_event(), name APLL2, event 0x8
+[   40.684765] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[   49.480476] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_resume() successfully start
+[   49.486171] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[   49.491527] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_resume() successfully start
+[   49.497380] mt8189-audio 11050000.mt8189-afe-pcm: mtk_dai_i2s_set_sysclk(), freq 12288000
+[   49.498548] mt8189-audio 11050000.mt8189-afe-pcm: mtk_dai_i2s_set_sysclk(), mclk_rate: 12288000, apll: APLL2
+[   49.499879] mt8189-audio 11050000.mt8189-afe-pcm: mtk_dai_i2s_config(), id 39, rate 48000, channels 2, format 6
+[   49.501255] mt8189-audio 11050000.mt8189-afe-pcm: mtk_audio_sram_free(), user 000000005f4884d9
+[   49.502444] mt8189-audio 11050000.mt8189-afe-pcm: mtk_afe_fe_hw_params(), DL2, use_adsp_share_mem 0, using_sram 0, use_dram_only 1, ch 2, rate 48000, fmt 6, dma_addr 0x00000000f81c0000, dma_area 000000008ad35164, dma_bytes 0x1000
+[   49.506014] mt8189-audio 11050000.mt8189-afe-pcm: mtk_apll_event(), name APLL2, event 0x1
+[   49.507309] mt8189-audio 11050000.mt8189-afe-pcm: mck_id:2,m_sel_id:26,div_clk_id:32,rate:12288000
+[   49.509658] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x1
+[   49.512271] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x1,id=39
+[   49.513548] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_gpio_select(),gpio type 19
+[   49.515857] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[   49.643470] init 29: ReapLogF PropSet [debug.tracing.battery_stats.audio]=[1]113992 Done
+[   49.812270] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   49.994388] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   50.648040] init 29: ReapLogF PropSet [debug.tracing.battery_stats.sensor]=[0]114189 [debug.tracing.screen_state]=[1]114193 [debug.tracing.battery_stats.screen]=[0]114195 [debug.tracing.screen_brightness]=[0.0]114195 [debug.tracing.battery_stats.audio]=[0]114352 Done
+[   50.740703] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[   50.742411] mt8189-audio 11050000.mt8189-afe-pcm: mtk_afe_fe_hw_free(), DL2, use_adsp_share_mem 0, using_sram 0, use_dram_only 1, dma_addr 0x00000000f81c0000, dma_area 000000008ad35164, dma_bytes 0x1000, vow_barge_in_enable 0
+[   50.749450] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x8,id=39
+[   50.750767] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_gpio_select(),gpio type 18
+[   50.751916] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x8
+[   50.753184] mt8189-audio 11050000.mt8189-afe-pcm: mtk_apll_event(), name APLL2, event 0x8
+[   50.754438] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[   50.777209] [scp_dvfs]: [SCP] [mt_scp_dump_sleep_count:2346] - scp_sleep_cnt_0 = 732
+[   50.802944] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   50.811830] rt1711h 5-004e: rt1711_suspend irq_gpio = 1
+[   50.815054] es7210_i2c_suspend,es7210->dev_id=1
+[   50.842335] es7210_i2c_suspend,es7210->dev_id=0
+[   50.875677] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   50.878768] rt1711h 5-004e: rt1711_check_suspend_pending irq_gpio = 1
+[   50.926813] es7210_i2c_resume,es7210->dev_id=0
+[   50.926821] es7210_i2c_resume,es7210->dev_id=1
+[   50.928892] es7210_resume_work
+[   50.929474] rt1711h 5-004e: rt1711_resume irq_gpio = 0
+[   50.932637] es7210 resume
+
+
+[audio]
+09-11 11:44:10.354   709  2417 D AudioCompFltCustParam: Load from scene Scene,Default,Volume type,Music,Profile,Speaker
+09-11 11:44:10.378   709  2417 D AudioSmartPaController: +dspOnBoardSpeakerOn(), SampleRate: 48000, MD_type: 0, isI2sInEchoRefEn: 0
+09-11 11:44:10.378   709  2417 D AudioALSAHardwareResourceManager: notifyOutputDeviceStatusChange(), device = 2, status = 0, sampleRate = 48000, mOpenSpeakerPathCount = 1
+09-11 11:44:10.378   709  2417 D AudioALSAStreamManager: speakerStatusChangeCb(), status = 0, sampleRate = 48000
+09-11 11:44:10.435  1347  1347 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.systemui.back.domain.interactor.BackActionInteractor$callback$2@20ffdc5
+09-11 11:44:10.546  1347  2413 D AudioTrack: stop(17): 0xb4000070c8036690, prior state:STATE_ACTIVE, packageName: com.android.systemui
+09-11 11:44:10.546  1045  1899 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+09-11 11:44:10.547  1045  1899 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+09-11 11:44:20.341  1347  2446 D AudioTrack: INSP: type=audio,case=1,set=0xb4000070c81066c0,stream_type=-1,sample_rate=44100,format=0x1,channel_mask=0x3,frame_count=0,flags=0x0,notification_frames=0,session_id=0,transfer_type=0,uid=-1,pid=-1,packageName=com.android.systemui
+09-11 11:44:20.355  1347  1347 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+09-11 11:44:20.357  1347  2446 D AudioTrack: start(18): 0xb4000070c81066c0, prior state:STATE_STOPPED, packageName: com.android.systemui
+09-11 11:44:20.362   709  2417 D AudioALSAStreamOut: write(), flag 0x4, usePolicyDevice/standbyByHifi: 1/0, output_devices: 0x2 -> latest policyDevice 0x2 (ori policyDevice 0x2)
+09-11 11:44:20.363  1045  1506 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+09-11 11:44:20.364  1045  1141 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+09-11 11:44:20.366  1347  2446 D AudioTrack: stop(17): 0xb4000070c8036690, prior state:STATE_STOPPED, packageName: com.android.systemui
+09-11 11:44:20.375   709  2417 D AudioCompFltCustParam: Load from scene Scene,Default,Volume type,Music,Profile,Speaker
+09-11 11:44:20.376   709  2417 D AudioCompFltCustParam: Load from scene Scene,Default,Volume type,Music,Profile,Speaker
+09-11 11:44:20.401   709  2417 D AudioSmartPaController: +dspOnBoardSpeakerOn(), SampleRate: 48000, MD_type: 0, isI2sInEchoRefEn: 0
+09-11 11:44:20.401   709  2417 D AudioALSAHardwareResourceManager: notifyOutputDeviceStatusChange(), device = 2, status = 0, sampleRate = 48000, mOpenSpeakerPathCount = 1
+09-11 11:44:20.401   709  2417 D AudioALSAStreamManager: speakerStatusChangeCb(), status = 0, sampleRate = 48000
+09-11 11:44:20.607  1347  1347 I vol.VolumeDialogImpl: mDialog.dismiss() reason: screen_off from: com.android.systemui.volume.VolumeDialogImpl$7.onScreenOff:4
+09-11 11:44:20.619  1347  2446 D AudioTrack: stop(18): 0xb4000070c81066c0, prior state:STATE_ACTIVE, packageName: com.android.systemui
+09-11 11:44:20.620  1045  1872 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+09-11 11:44:20.620  1045  1872 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+09-11 11:44:20.697  1347  1347 D NoteTaskQuickAffordanceConfig: lockScreenState=com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceConfig$LockScreenState$Hidden@3924667
+09-11 11:44:20.699  1347  1347 D NoteTaskQuickAffordanceConfig: lockScreenState=com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceConfig$LockScreenState$Hidden@3924667
+09-11 11:44:20.700  1347  1347 D NoteTaskQuickAffordanceConfig: lockScreenState=com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceConfig$LockScreenState$Hidden@3924667
+09-11 11:44:21.626   709  1282 D AudioALSAStreamOut: standby(), flag 4
+09-11 11:44:21.626   709  1282 D AudioALSAStreamOut: standbyStreamOut(), halRequest 0, mDestroy 0, flag 4
+09-11 11:44:21.627   709  1282 D AudioSmartPaController: +dspOnBoardSpeakerOff()
+09-11 11:44:21.627   709  1282 D AudioALSAHardwareResourceManager: notifyOutputDeviceStatusChange(), device = 2, status = 1, sampleRate = 0, mOpenSpeakerPathCount = 0
+09-11 11:44:21.627   709  1282 D AudioALSAStreamManager: speakerStatusChangeCb(), status = 1, sampleRate = 0
+
+
+[sm]
+1
+1
+[   31.049329] [wlan][2366]wlan_pm_notifier_call:(REQ INFO) pm_event: 3 PM_SUSPEND_PREPARE
+[   31.055629] [name:spm&][SPM] suspend start 2026-09-11 11:42:57.426607 UTC;android time 2026-09-11 11:42:57.426607
+[   31.069402] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[   31.182419] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[   31.183192] [FDVT][FDVT_pm_suspend] FDVT suspend clock_enable_count: 0, fdvt_count: 0
+[   31.262190] [name:spm&][lpm_suspend_s2idle_prompt:126] - suspend enter
+[   31.262190] [name:spm&][lpm_suspend_s2idle_reflect:151] - resume
+[   31.651386] [name:spm&][SPM] suspend end 2026-09-11 11:43:39.839374 UTC;android time 2026-09-11 11:43:39.839374
+[   36.035446] [wlan][2366]wlan_pm_notifier_call:(REQ INFO) pm_event: 3 PM_SUSPEND_PREPARE
+[   36.041629] [name:spm&][SPM] suspend start 2026-09-11 11:43:44.229619 UTC;android time 2026-09-11 11:43:44.229619
+[   36.055090] [FDVT][FDVT_pm_suspend] FDVT suspend clock_enable_count: 0, fdvt_count: 0
+[   36.131236] [name:spm&][lpm_suspend_s2idle_prompt:126] - suspend enter
+[   36.131236] [name:spm&][lpm_suspend_s2idle_reflect:151] - resume
+[   36.511457] [name:spm&][SPM] suspend end 2026-09-11 11:44:07.397930 UTC;android time 2026-09-11 11:44:07.397930
+[   50.784048] [wlan][2366]wlan_pm_notifier_call:(REQ INFO) pm_event: 3 PM_SUSPEND_PREPARE
+[   50.790302] [name:spm&][SPM] suspend start 2026-09-11 11:44:21.676775 UTC;android time 2026-09-11 11:44:21.676775
+[   50.805232] [FDVT][FDVT_pm_suspend] FDVT suspend clock_enable_count: 0, fdvt_count: 0
+[   50.884159] [name:spm&][lpm_suspend_s2idle_prompt:126] - suspend enter
+[   50.884159] [name:spm&][lpm_suspend_s2idle_reflect:151] - resume
+[   51.275656] [name:spm&][SPM] suspend end 2026-09-11 11:44:37.875941 UTC;android time 2026-09-11 11:44:37.875941
+
+
+[asoc]
+rg: u-V7/kernel/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/*: 文件名、目录名或卷标语法不正确。 (os error 123)
+u-V7/kernel-6.1/sound/soc/soc-core.c:385:		flush_delayed_work(&rtd->delayed_work);
+u-V7/kernel-6.1/sound/soc/soc-core.c:509:		flush_delayed_work(&rtd->delayed_work);
+u-V7/kernel-6.1/sound/soc/soc-core.c:522:		if (rtd->dai_link->ignore_suspend)
+u-V7/kernel-6.1/sound/soc/soc-core.c:539:		if (rtd->dai_link->ignore_suspend)
+u-V7/kernel-6.1/sound/soc/soc-core.c:548:int snd_soc_suspend(struct device *dev)
+u-V7/kernel-6.1/sound/soc/soc-core.c:573:		if (rtd->dai_link->ignore_suspend)
+u-V7/kernel-6.1/sound/soc/soc-core.c:593:		if (rtd->dai_link->ignore_suspend)
+36
+14
+components
+dais
+mt8189-mt6359p
+2-0014
+2-002d
+bind
+module
+uevent
+unbind
+ acm-dvdd18                       2    2      0 unknown  1800mV     0mA  1800mV  1800mV 
+ acm-pvdd                         2    2      0 unknown 15000mV     0mA 15000mV 15000mV 
+
+
+[dapm]
+		}
+	}
+
+	/* get speaker codec node */
+	spk_node = of_get_child_by_name(pdev->dev.of_node,
+					"mediatek,speaker-codec");
+	if (!spk_node) {
+		dev_info(&pdev->dev,
+			"spk_node of_get_child_by_name fail\n");
+		//return -EINVAL;
+	}
+
+	for_each_card_prelinks(card, i, dai_link) {
+		/* This board keeps no audio stream across system sleep. Stop PCM
+		 * and DAPM before releasing the shared mux supply.
+		 */
+		if (mt8189_has_i2s_mux(&pdev->dev))
+			dai_link->ignore_suspend = 0;
+
+		if (!dai_link->platforms->name)
+			dai_link->platforms->of_node = platform_node;
+
+		if (!strcmp(dai_link->name, "Speaker Codec")) {
+			ret = snd_soc_of_get_dai_link_codecs(
+						&pdev->dev, spk_node, dai_link);
+acm8625p.2-0014/dapm/ACM8628 DAC:ACM8628 DAC: Off  in 0 out 1
+acm8625p.2-0014/dapm/ACM8628 DAC: out  "static" "ACM8628 OUT"
+acm8625p.2-0014/dapm/ACM8628 DAC: in  "static" "ACM8628 DAC IN"
+acm8625p.2-0014/dapm/ACM8628 DAC: in  "static" "ACM8628 HDMI IN"
+acm8625p.2-0014/dapm/ACM8628 DAC IN:ACM8628 DAC IN: Off  in 0 out 1
+acm8625p.2-0014/dapm/ACM8628 DAC IN: stream Playback inactive
+acm8625p.2-0014/dapm/ACM8628 DAC IN: out  "static" "ACM8628 DAC"
+acm8625p.2-0014/dapm/ACM8628 DAC IN: in  "static" "ACM8628 Playback"
+acm8625p.2-0014/dapm/ACM8628 HDMI IN:ACM8628 HDMI IN: Off  in 0 out 1
+acm8625p.2-0014/dapm/ACM8628 HDMI IN: out  "static" "ACM8628 DAC"
+acm8625p.2-0014/dapm/ACM8628 OUT:ACM8628 OUT: Off  in 0 out 1
+acm8625p.2-0014/dapm/ACM8628 OUT: in  "static" "ACM8628 DAC"
+acm8625p.2-0014/dapm/ACM8628 Playback:ACM8628 Playback: Off  in 0 out 1
+acm8625p.2-0014/dapm/ACM8628 Playback: stream Playback inactive
+acm8625p.2-0014/dapm/ACM8628 Playback: out  "static" "ACM8628 DAC IN"
+acm8625p.2-0014/dapm/ACM8628 Playback: in  "static" "I2SOUT0"
+acm8625p.2-0014/dapm/bias_level:Off
+acm8625p.2-002d/dapm/ACM8625 DAC:ACM8625 DAC: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 DAC: out  "static" "ACM8625 OUT"
+acm8625p.2-002d/dapm/ACM8625 DAC: in  "static" "ACM8625 DAC IN"
+acm8625p.2-002d/dapm/ACM8625 DAC: in  "static" "ACM8625 HDMI IN"
+acm8625p.2-002d/dapm/ACM8625 DAC IN:ACM8625 DAC IN: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 DAC IN: stream Playback inactive
+acm8625p.2-002d/dapm/ACM8625 DAC IN: out  "static" "ACM8625 DAC"
+acm8625p.2-002d/dapm/ACM8625 DAC IN: in  "static" "ACM8625 Playback"
+acm8625p.2-002d/dapm/ACM8625 HDMI IN:ACM8625 HDMI IN: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 HDMI IN: out  "static" "ACM8625 DAC"
+acm8625p.2-002d/dapm/ACM8625 OUT:ACM8625 OUT: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 OUT: in  "static" "ACM8625 DAC"
+acm8625p.2-002d/dapm/ACM8625 Playback:ACM8625 Playback: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 Playback: stream Playback inactive
+acm8625p.2-002d/dapm/ACM8625 Playback: out  "static" "ACM8625 DAC IN"
+acm8625p.2-002d/dapm/ACM8625 Playback: in  "static" "I2SOUT0"
+acm8625p.2-002d/dapm/bias_level:Off
+
+ 
+## 25.56 mA 测量开机回捞
+[i]
+List of devices attached
+0123456789ABCDEF       device product:vnd_aiot8391p2_64_bsp model:aiot8391p2_64_bsp device:aiot8391p2_64_bsp transport_id:81
+
+1
+0da582a7-cb88-4c5e-8692-edf4862c9e21
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+36
+14
+34
+6.1.145-android14-11-gde1f86d44945
+4
+2
+2
+0.038600385 18446744073709551615.999999923
+-1 misconfigured IRQ 354 scp_mboxdev
+
+[d]
+[   30.129212] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   30.239089] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   30.424766] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   30.538981] PM: suspend entry (s2idle)
+[   30.586421] [name:spm&][SPM] suspend start 2026-09-11 11:49:09.374025 UTC;android time 2026-09-11 11:49:09.374025
+[   30.643392] [name:spm&][SPM] suspend end 2026-09-11 11:49:09.430998 UTC;android time 2026-09-11 11:49:09.430998
+[   30.644756] PM: suspend exit
+[   30.845883] PM: suspend entry (s2idle)
+[   30.878439] [name:spm&][SPM] suspend start 2026-09-11 11:49:09.666044 UTC;android time 2026-09-11 11:49:09.666044
+[   30.977804] [name:spm&][SPM] suspend wake up by  R12_SPM_CPU_WAKEUPEVENT_B, timer_out = 0, r13 = 0x80001ac0, debug_flag = 0x10000000 0x2, r12 = 0x10000000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760000, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x0 0x0 | 0xffffffff 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x0, sw_flag = 0x80000 0x0, b_sw_flag = 0x80000 0x0, clk_settle = 0x60fe, wlk_cntcv_l = 0x1ee26f12, wlk_cntcv_h = 0x0, 26M_off_pct = 0, vcore_off_pct = 0
+[   30.977804] [name:spm&][SPM] Suspended for 0.000 seconds
+[   31.351122] [name:spm&][SPM] suspend end 2026-09-11 11:49:10.148269 UTC;android time 2026-09-11 11:49:10.148269
+[   31.353530] PM: suspend exit
+[   31.454082] PM: suspend entry (s2idle)
+[   31.480615] [name:spm&][SPM] suspend start 2026-09-11 11:49:10.277762 UTC;android time 2026-09-11 11:49:10.277762
+[   31.495775] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   31.676517] [name:spm&][SPM] suspend wake up by  R12_SYSTIMER_EVENT_B, timer_out = 2176, r13 = 0x80001ac0, debug_flag = 0x1000f0ff 0x20fe00f, r12 = 0x40000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760000, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x0 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x840a955, wake_misc = 0x180030, sw_flag = 0x90077 0x6000000, b_sw_flag = 0xfc010077 0x6000000, clk_settle = 0x60fe, wlk_cntcv_l = 0x1f6ee137, wlk_cntcv_h = 0x0, 26M_off_pct = 97, vcore_off_pct = 0
+[   31.676517] [name:spm&][SPM] Suspended for 0.066 seconds
+[   32.040214] [name:spm&][SPM] suspend end 2026-09-11 11:49:10.847559 UTC;android time 2026-09-11 11:49:10.847559
+[   32.041616] PM: suspend exit
+[   32.143069] PM: suspend entry (s2idle)
+[   32.172041] [name:spm&][SPM] suspend start 2026-09-11 11:49:10.979389 UTC;android time 2026-09-11 11:49:10.979389
+[   32.187565] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   32.368278] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 226536, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x100030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x2555e7ba, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[   32.368278] [name:spm&][SPM] Suspended for 6.913 seconds
+[   32.641857] Resume caused by IRQ 273, mtk-pmic-keys
+[   32.662479] Resume caused by IRQ 275, mtk-pmic-keys
+[   32.747519] [name:spm&][SPM] suspend end 2026-09-11 11:49:18.479928 UTC;android time 2026-09-11 11:49:18.479928
+[   32.748888] PM: suspend exit
+[   34.319989] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[   34.361233] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[   35.541008] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[   35.560524] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[   44.108323] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[   44.135736] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[   44.315139] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   44.422620] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   44.604557] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   45.361650] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[   45.379554] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[   45.386179] PM: suspend entry (s2idle)
+[   45.423538] [name:spm&][SPM] suspend start 2026-09-11 11:49:31.155947 UTC;android time 2026-09-11 11:49:31.155947
+[   45.520552] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 4616654, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0x5a5a5a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x180030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x9cb49341, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[   45.520552] [name:spm&][SPM] Suspended for 140.889 seconds
+[   45.761085] Resume caused by IRQ 48, type_c_port0-IRQ
+[   45.837097] [name:spm&][SPM] suspend end 2026-09-11 11:51:52.470609 UTC;android time 2026-09-11 11:51:52.470609
+[   45.837690] PM: suspend exit
+[   45.941519] PM: suspend entry (s2idle)
+[   45.972361] [name:spm&][SPM] suspend start 2026-09-11 11:51:52.605873 UTC;android time 2026-09-11 11:51:52.605873
+[   46.024750] [name:spm&][SPM] suspend end 2026-09-11 11:51:52.658262 UTC;android time 2026-09-11 11:51:52.658262
+[   46.026105] PM: suspend exit
+[   46.393213] android_work: sent uevent USB_STATE=CONFIGURED
+
+
+[l]
+09-11 11:48:57.284  1067  1159 I wm_set_resumed_activity: [0,com.android.settings/.FallbackHome,realStartActivityLocked - onActivityStateChanged]
+09-11 11:48:57.492  1067  1099 I screen_toggled: 1
+09-11 11:48:57.795  1067  1400 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+09-11 11:48:58.680  1067  1099 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,realStartActivityLocked - onActivityStateChanged]
+09-11 11:49:09.223  1067  1067 I screen_toggled: 0
+09-11 11:49:18.484  1067  1067 I screen_toggled: 1
+09-11 11:49:19.922  1067  1161 I wm_set_keyguard_shown: [0,1,0,1,0,keyguardGoingAway]
+09-11 11:49:19.927  1067  1161 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,resumeTopActivity - onActivityStateChanged]
+09-11 11:49:20.015  1067  1089 I wm_set_keyguard_shown: [0,0,0,1,0,setKeyguardShown]
+09-11 11:49:30.029  1067  1067 I screen_toggled: 0
+09-11 11:49:30.046  1067  1089 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+
+
+[s]
+  
+> _id:22 name:lockscreen_sounds_enabled pkg:android value:1 default:1 defaultSystemSet:true notPreservedInRestore
+  
+    setting: touchpad_natural_scrolling generation:1
+>   setting: lockscreen_sounds_enabled generation:1
+    setting: UNSET generation:1
+
+
+[a]
+09-11 11:49:20.027  1365  2417 D AudioTrack: start(17): 0xb4000071d81ea660, prior state:STATE_STOPPED, packageName: com.android.systemui
+09-11 11:49:20.092   729  2421 D AudioSmartPaController: +dspOnBoardSpeakerOn(), SampleRate: 48000, MD_type: 0, isI2sInEchoRefEn: 0
+09-11 11:49:20.093   729  2421 D AudioALSAHardwareResourceManager: notifyOutputDeviceStatusChange(), device = 2, status = 0, sampleRate = 48000, mOpenSpeakerPathCount = 1
+09-11 11:49:20.263  1365  2417 D AudioTrack: stop(17): 0xb4000071d81ea660, prior state:STATE_ACTIVE, packageName: com.android.systemui
+09-11 11:49:20.267  1365  2417 D AudioTrack: stop(17): 0xb4000071d81ea660 stop done
+09-11 11:49:29.824  1365  2451 D AudioTrack: start(18): 0xb4000071d80b7690, prior state:STATE_STOPPED, packageName: com.android.systemui
+09-11 11:49:29.830  1365  2451 D AudioTrack: stop(17): 0xb4000071d81ea660, prior state:STATE_STOPPED, packageName: com.android.systemui
+09-11 11:49:29.831  1365  2451 D AudioTrack: stopAndJoinCallbacks(17) done
+09-11 11:49:29.867   729  2421 D AudioSmartPaController: +dspOnBoardSpeakerOn(), SampleRate: 48000, MD_type: 0, isI2sInEchoRefEn: 0
+09-11 11:49:29.867   729  2421 D AudioALSAHardwareResourceManager: notifyOutputDeviceStatusChange(), device = 2, status = 0, sampleRate = 48000, mOpenSpeakerPathCount = 1
+09-11 11:49:30.091  1365  2451 D AudioTrack: stop(18): 0xb4000071d80b7690, prior state:STATE_ACTIVE, packageName: com.android.systemui
+09-11 11:49:30.094  1365  2451 D AudioTrack: stop(18): 0xb4000071d80b7690 stop done
+09-11 11:49:31.093   729  1302 D AudioSmartPaController: +dspOnBoardSpeakerOff()
+09-11 11:49:31.093   729  1302 D AudioALSAHardwareResourceManager: notifyOutputDeviceStatusChange(), device = 2, status = 1, sampleRate = 0, mOpenSpeakerPathCount = 0
+
+
+[r]
+1705
+#define INFRASYS_EMI_REQ_LSB                (1U << 25)      /* 1b */
+#define IPIC_INFRA_REQ_LSB                  (1U << 26)      /* 1b */
+#define IPIC_VRF18_REQ_LSB                  (1U << 27)      /* 1b */
+#define MCU_APSRC_REQ_LSB                   (1U << 28)      /* 1b */
+#define MCU_DDREN_REQ_LSB                   (1U << 29)      /* 1b */
+#define MCU_EMI_REQ_LSB                     (1U << 30)      /* 1b */
+/* SPM_REQ_STA_8 (0x1C001000+0x870) */
+#define MCUSYS_APSRC_REQ_LSB                (1U << 0)       /* 8b */
+#define MCUSYS_DDREN_REQ_LSB                (1U << 8)       /* 8b */
+#define MCUSYS_EMI_REQ_LSB                  (1U << 16)      /* 8b */
+#define MCUSYS_INFRA_REQ_LSB                (1U << 24)      /* 8b */
+/* SPM_REQ_STA_9 (0x1C001000+0x874) */
+#define MCUSYS_PMIC_REQ_LSB                 (1U << 0)       /* 8b */
+#define MCUSYS_SRCCLKENA_LSB                (1U << 8)       /* 8b */
+#define MCUSYS_VRF18_REQ_LSB                (1U << 16)      /* 8b */
+#define MD_APSRC_REQ_LSB                    (1U << 24)      /* 1b */
+#define MD_DDREN_REQ_LSB                    (1U << 25)      /* 1b */
+#define MD_EMI_REQ_LSB                      (1U << 26)      /* 1b */
+#define MD_INFRA_REQ_LSB                    (1U << 27)      /* 1b */
+#define MD_PMIC_REQ_LSB                     (1U << 28)      /* 1b */
+#define MD_SRCCLKENA_LSB                    (1U << 29)      /* 1b */
+#define MD_SRCCLKENA1_LSB                   (1U << 30)      /* 1b */
+#define MD_VCORE_REQ_LSB                    (1U << 31)      /* 1b */
+/* SPM_REQ_STA_10 (0x1C001000+0x878) */
+#define MD_VRF18_REQ_LSB                    (1U << 0)       /* 1b */
+#define MDP_APSRC_REQ_LSB                   (1U << 1)       /* 1b */
+#define MDP_DDREN_REQ_LSB                   (1U << 2)       /* 1b */
+#define MM_PROC_APSRC_REQ_LSB               (1U << 3)       /* 1b */
+#define MM_PROC_DDREN_REQ_LSB               (1U << 4)       /* 1b */
+#define MM_PROC_EMI_REQ_LSB                 (1U << 5)       /* 1b */
+#define MM_PROC_INFRA_REQ_LSB               (1U << 6)       /* 1b */
+#define MM_PROC_PMIC_REQ_LSB                (1U << 7)       /* 1b */
+#define MM_PROC_SRCCLKENA_LSB               (1U << 8)       /* 1b */
+#define MM_PROC_VRF18_REQ_LSB               (1U << 9)       /* 1b */
+#define MMSYS_APSRC_REQ_LSB                 (1U << 10)      /* 1b */
+#define MMSYS_DDREN_REQ_LSB                 (1U << 11)      /* 1b */
+#define MMSYS_VRF18_REQ_LSB                 (1U << 12)      /* 1b */
+#define PCIE0_APSRC_REQ_LSB                 (1U << 13)      /* 1b */
+#define PCIE0_DDREN_REQ_LSB                 (1U << 14)      /* 1b */
+#define PCIE0_INFRA_REQ_LSB                 (1U << 15)      /* 1b */
+#define PCIE0_SRCCLKENA_LSB                 (1U << 16)      /* 1b */
+#define PCIE0_VRF18_REQ_LSB                 (1U << 17)      /* 1b */
+#define PCIE1_APSRC_REQ_LSB                 (1U << 18)      /* 1b */
+#define PCIE1_DDREN_REQ_LSB                 (1U << 19)      /* 1b */
+
+ 
+## 14.67 mA 低电流对照的 ADB 回捞
+[i]
+List of devices attached
+0123456789ABCDEF       device product:vnd_aiot8391p2_64_bsp model:aiot8391p2_64_bsp device:aiot8391p2_64_bsp transport_id:88
+
+0
+2a2ff949-c7d6-4768-b31e-09bbcba164df
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+36
+14
+34
+6.1.145-android14-11-gde1f86d44945
+
+
+[d]
+[    2.321446] panel-edp soc:panel@1: HKC LK handoff: lcm_id=0x10 power-in=1 backlight-in=1 backlight-power-in=1 preserved=1
+[   26.643983] gtx8_i2c 6-005d: [GTP-INF] Device power off
+[   26.755639] panel-edp soc:panel@1: HKC backlight off: GPIO78/76=0
+[   26.941952] panel-edp soc:panel@1: HKC power off: GPIO17/75=0
+[   26.951586] PM: suspend entry (s2idle)
+[   26.998141] [name:spm&][SPM] suspend start 2026-09-11 11:59:30.770635 UTC;android time 2026-09-11 11:59:30.770635
+[   27.094856] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 3073096, r13 = 0x80201ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18f60800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x180030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x6af7a4e0, wlk_cntcv_h = 0x0, 26M_off_pct = 99, vcore_off_pct = 0
+[   27.094856] [name:spm&][SPM] Suspended for 93.783 seconds
+[   27.397495] Resume caused by IRQ 48, type_c_port0-IRQ
+[   27.500239] [name:spm&][SPM] suspend end 2026-09-11 12:01:05.67980 UTC;android time 2026-09-11 12:01:05.67980
+[   27.501577] PM: suspend exit
+[   27.798456] android_work: sent uevent USB_STATE=CONFIGURED
+[  159.041575] android_work: sent uevent USB_STATE=CONFIGURED
+[  159.574978] android_work: sent uevent USB_STATE=CONFIGURED
+[  161.526604] android_work: sent uevent USB_STATE=CONFIGURED
+[  161.981057] android_work: sent uevent USB_STATE=CONFIGURED
+
+
+[a]
+09-11 11:59:22.211  1062  1093 I screen_toggled: 1
+09-11 11:59:22.590  1062  1084 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+09-11 11:59:25.742  1062  1083 I wm_set_keyguard_shown: [0,1,0,1,0,keyguardGoingAway]
+09-11 11:59:25.855  1062  1083 I wm_set_keyguard_shown: [0,0,0,1,0,setKeyguardShown]
+09-11 11:59:30.393  1062  1062 I screen_toggled: 0
+09-11 11:59:30.416  1062  1084 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+
+
+[count]
+09-11 11:59:25.745  1062  1083 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,resumeTopActivity - onActivityStateChanged]
+09-11 11:59:30.393  1062  1062 I screen_toggled: 0
+
+
+[code]
+    private void playSounds(boolean locked) {
+        playSound(locked ? mLockSoundId : mUnlockSoundId);
+    }
+
+    private void playSound(int soundId) {
+        if (soundId == 0) return;
+        int lockscreenSoundsEnabled = mSystemSettings.getIntForUser(LOCKSCREEN_SOUNDS_ENABLED, 1,
+                mSelectedUserInteractor.getSelectedUserId());
+        if (lockscreenSoundsEnabled == 1) {
+
+            mLockSounds.stop(mLockSoundStreamId);
+            // Init mAudioManager
+            if (mAudioManager == null) {
+                mAudioManager = (AudioManager) mContext.getSystemService(Context.AUDIO_SERVICE);
+                if (mAudioManager == null) return;
+                mUiSoundsStreamType = mAudioManager.getUiSoundsStreamType();
+            }
+
+            mUiBgExecutor.execute(() -> {
+                // If the stream is muted, don't play the sound
+                if (mAudioManager.isStreamMute(mUiSoundsStreamType)) return;
+
+                int id = mLockSounds.play(soundId,
+                        mLockSoundVolume, mLockSoundVolume, 1/*priority*/, 0/*loop*/, 1.0f/*rate*/);
+                synchronized (this) {
+                    mLockSoundStreamId = id;
+                }
+            });
+
+        }
+    }
+
+
+
+## 普通音乐播放后暂停
+[id]
+List of devices attached
+0123456789ABCDEF       device product:vnd_aiot8391p2_64_bsp model:aiot8391p2_64_bsp device:aiot8391p2_64_bsp transport_id:105
+
+0
+2a2ff949-c7d6-4768-b31e-09bbcba164df
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+6.1.145-android14-11-gde1f86d44945
+
+
+[d]
+[  564.907030] android_work: sent uevent USB_STATE=CONFIGURED
+[  565.429057] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1244.297543] PM: suspend entry (s2idle)
+[ 1244.437534] [name:spm&][SPM] Suspended for 17.747 seconds
+[ 1244.624676] Resume caused by IRQ 48, type_c_port0-IRQ
+[ 1244.733470] PM: suspend exit
+[ 1245.330426] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1246.023529] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1289.460441] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1290.315087] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1296.444641] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1296.922303] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1301.459299] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[ 1301.490883] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1302.625150] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1302.639528] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[ 1311.341703] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[ 1315.603996] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_afe_runtime_suspend() successfully start
+[ 1320.742353] PM: suspend entry (s2idle)
+[ 1320.887426] [name:spm&][SPM] Suspended for 0.000 seconds
+[ 1321.166151] Resume caused by IRQ 251, mtk-kpd
+[ 1321.281454] PM: suspend exit
+[ 1321.417925] PM: suspend entry (s2idle)
+[ 1321.654930] [name:spm&][SPM] Suspended for 5.673 seconds
+[ 1321.926966] Resume caused by IRQ 48, type_c_port0-IRQ
+[ 1322.020998] PM: suspend exit
+[ 1322.124264] PM: suspend entry (s2idle)
+[ 1322.485895] PM: suspend exit
+[ 1324.298276] PM: suspend entry (s2idle)
+[ 1324.529858] [name:spm&][SPM] Suspended for 0.820 seconds
+[ 1324.709390] Resume caused by IRQ 48, type_c_port0-IRQ
+[ 1324.906746] PM: suspend exit
+[ 1325.192782] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1327.144928] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1327.588227] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1351.811200] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1352.283914] android_work: sent uevent USB_STATE=CONFIGURED
+[ 1361.228269] PM: suspend entry (s2idle)
+[ 1361.329919] PM: suspend exit
+[ 1361.791351] android_work: sent uevent USB_STATE=CONFIGURED
+
+
+[k]
+[ 1301.474804] mt8189-audio 11050000.mt8189-afe-pcm: mtk_dai_i2s_set_sysclk(), mclk_rate: 12288000, apll: APLL2
+[ 1301.478727] mt8189-audio 11050000.mt8189-afe-pcm: mtk_afe_fe_hw_params(), DL2, use_adsp_share_mem 0, using_sram 0, use_dram_only 1, ch 2, rate 48000, fmt 6, dma_addr 0x00000000f8180000, dma_area 00000000c3788caa, dma_bytes 0x1000
+[ 1301.481767] mt8189-audio 11050000.mt8189-afe-pcm: mtk_apll_event(), name APLL2, event 0x1
+[ 1301.484262] [name:spm&] Pending Wakeup Sources: disp_crtc0_wakelock ssusb.wakelock 
+[ 1301.485294] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x1
+[ 1301.487623] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x1,id=39
+[ 1301.490883] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1302.625150] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1302.626858] mt8189-audio 11050000.mt8189-afe-pcm: mtk_afe_fe_hw_free(), DL2, use_adsp_share_mem 0, using_sram 0, use_dram_only 1, dma_addr 0x00000000f8180000, dma_area 00000000c3788caa, dma_bytes 0x1000, vow_barge_in_enable 0
+[ 1302.634501] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x8,id=39
+[ 1302.636962] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x8
+[ 1302.638252] mt8189-audio 11050000.mt8189-afe-pcm: mtk_apll_event(), name APLL2, event 0x8
+[ 1320.444150] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[ 1320.553699] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[ 1320.790065] [name:spm&][SPM] suspend start 2026-09-11 12:23:08.419311 UTC;android time 2026-09-11 12:23:08.419311
+[ 1320.887426] [name:spm&][SPM] suspend wake up by  R12_KP_IRQ_B, timer_out = 9, r13 = 0x80001ac0, debug_flag = 0x10000000 0x3, r12 = 0x4, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x180030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x6cc75b5f, wlk_cntcv_h = 0x4, 26M_off_pct = 0, vcore_off_pct = 0
+[ 1320.887538] PM: PM: Pending Wakeup Sources: [timerfd] 
+[ 1321.280083] [name:spm&][SPM] suspend end 2026-09-11 12:23:08.921121 UTC;android time 2026-09-11 12:23:08.921121
+[ 1321.446022] [name:spm&][SPM] suspend start 2026-09-11 12:23:09.87061 UTC;android time 2026-09-11 12:23:09.87061
+[ 1321.459842] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[ 1321.573632] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[ 1321.654930] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 185921, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x180030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x71c75a65, wlk_cntcv_h = 0x4, 26M_off_pct = 99, vcore_off_pct = 0
+[ 1321.655062] PM: PM: Pending Wakeup Sources: [timerfd] 
+[ 1321.982239] [name:spm&] Pending Wakeup Sources: ssusb.wakelock 
+[ 1324.327069] [name:spm&][SPM] suspend start 2026-09-11 12:23:17.653484 UTC;android time 2026-09-11 12:23:17.653484
+[ 1324.340615] gtx8_i2c 6-005d: [GTP-INF] Suspend start
+[ 1324.449722] gtx8_i2c 6-005d: [GTP-INF] Suspend end
+[ 1324.529858] [name:spm&][SPM] suspend wake up by  R12_EINT_EVENT_B, timer_out = 26885, r13 = 0x80001ac0, debug_flag = 0x1004f0ff 0x20fe06f, r12 = 0x40, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x0, req_sta =  0x0 0x0 0x0 0x0 | 0x70030 0x0 0x0 0x0 | 0xa0a0a 0x0 0x0 0xda000 | 0x0, spm_src_req = 0x18760800, cg_check_sta = 0x60, isr = 0x0, sw_rsv = 0x0 0x0 0x1 0x0 | 0x0 0xffffffff 0x0 0x0 | 0x0, raw_ext_sta = 0x8492955, wake_misc = 0x180030, sw_flag = 0x80060 0x6000100, b_sw_flag = 0xfc000060 0x6000100, clk_settle = 0x60fe, wlk_cntcv_l = 0x74a6a63c, wlk_cntcv_h = 0x4, 26M_off_pct = 99, vcore_off_pct = 0
+[ 1324.905405] [name:spm&][SPM] suspend end 2026-09-11 12:23:19.63655 UTC;android time 2026-09-11 12:23:19.63655
+
+
+## 功放回调与 regmap 实机跟踪
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 66/66   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+     kworker/0:2-5080    [000] .....  1555.593850: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.594031: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.594212: regmap_reg_write: 2-002d reg=4 val=0
+     kworker/0:0-4076    [000] .....  1555.594394: regmap_reg_write: 2-0014 reg=4 val=0
+     kworker/0:2-5080    [000] .....  1555.595615: regmap_reg_write: 2-002d reg=0 val=1
+     kworker/0:0-4076    [000] .....  1555.595792: regmap_reg_write: 2-0014 reg=0 val=1
+     kworker/0:2-5080    [000] .....  1555.596310: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.596486: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.596662: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.596833: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.597018: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.597197: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.597372: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.597652: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.597827: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.598002: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.609849: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.610029: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.610199: regmap_reg_write: 2-002d reg=4 val=0
+     kworker/0:0-4076    [000] .....  1555.610385: regmap_reg_write: 2-0014 reg=4 val=0
+     kworker/0:2-5080    [000] .....  1555.610557: regmap_reg_write: 2-002d reg=0 val=4
+     kworker/0:0-4076    [000] .....  1555.610748: regmap_reg_write: 2-0014 reg=0 val=4
+     kworker/0:2-5080    [000] .....  1555.616497: regmap_reg_write: 2-002d reg=0 val=6
+     kworker/0:0-4076    [000] .....  1555.616678: regmap_reg_write: 2-0014 reg=0 val=6
+     kworker/0:2-5080    [000] .....  1555.644858: regmap_reg_write: 2-002d reg=0 val=7
+     kworker/0:0-4076    [000] .....  1555.645036: regmap_reg_write: 2-0014 reg=0 val=7
+     kworker/0:2-5080    [000] .....  1555.645207: regmap_reg_write: 2-002d reg=4 val=8
+     kworker/0:0-4076    [000] .....  1555.645379: regmap_reg_write: 2-0014 reg=4 val=8
+     kworker/0:2-5080    [000] .....  1555.739428: regmap_reg_write: 2-002d reg=0 val=8
+     kworker/0:0-4076    [000] .....  1555.739619: regmap_reg_write: 2-0014 reg=0 val=8
+     kworker/0:2-5080    [000] .....  1555.739797: regmap_reg_write: 2-002d reg=4 val=0
+     kworker/0:0-4076    [000] .....  1555.739971: regmap_reg_write: 2-0014 reg=4 val=0
+     kworker/0:2-5080    [000] .....  1555.827032: regmap_reg_write: 2-002d reg=0 val=9
+     kworker/0:0-4076    [000] .....  1555.827201: regmap_reg_write: 2-0014 reg=0 val=9
+     kworker/0:2-5080    [000] .....  1555.827369: regmap_reg_write: 2-002d reg=4 val=0
+     kworker/0:0-4076    [000] .....  1555.827549: regmap_reg_write: 2-0014 reg=4 val=0
+     kworker/0:2-5080    [000] .....  1555.832846: regmap_reg_write: 2-002d reg=0 val=4
+     kworker/0:0-4076    [000] .....  1555.833020: regmap_reg_write: 2-0014 reg=0 val=4
+     kworker/0:2-5080    [000] .....  1555.834625: regmap_reg_write: 2-002d reg=0 val=1
+     kworker/0:2-5080    [000] .....  1555.835340: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.836379: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.837647: regmap_reg_write: 2-0014 reg=0 val=1
+     kworker/0:0-4076    [000] .....  1555.838373: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.839388: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.840282: regmap_reg_write: 2-002d reg=4 val=2
+     kworker/0:2-5080    [000] .....  1555.840645: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/0:2-5080    [000] .....  1555.841016: regmap_reg_write: 2-002d reg=0 val=4
+     kworker/0:2-5080    [000] .....  1555.842203: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.842547: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/0:0-4076    [000] .....  1555.843025: regmap_reg_write: 2-0014 reg=4 val=2
+     kworker/0:0-4076    [000] .....  1555.843185: regmap_reg_write: 2-0014 reg=0 val=3
+     kworker/0:0-4076    [000] .....  1555.843978: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.844134: regmap_reg_write: 2-0014 reg=4 val=3
+     kworker/0:0-4076    [000] .....  1555.844289: regmap_reg_write: 2-0014 reg=0 val=4
+     kworker/0:0-4076    [000] .....  1555.844917: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.845081: regmap_reg_write: 2-0014 reg=4 val=3
+  HwBinder:727_3-755     [007] .....  1556.598575: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:727_3-755     [007] .....  1556.599878: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.600247: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:727_3-755     [007] .....  1556.600420: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:727_3-755     [007] .....  1556.601024: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.601173: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:727_3-755     [007] .....  1556.601793: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.602653: regmap_reg_write: 2-0014 reg=4 val=2
+  HwBinder:727_3-755     [007] .....  1556.602813: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.603669: regmap_reg_write: 2-002d reg=4 val=2
+[ 1301.485294] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x1
+[ 1301.487623] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x1,id=39
+[ 1301.490883] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1302.625150] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1302.634501] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x8,id=39
+[ 1302.636962] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x8
+[ 1311.369041] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x1
+[ 1311.370379] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x1,id=39
+[ 1315.597380] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x8,id=39
+[ 1315.601248] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x8
+[ 1555.574568] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x1
+[ 1555.575822] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x1,id=39
+[ 1556.601616] acm8625p 2-0014: DSP shutdown
+[ 1556.602657] acm8625p 2-002d: DSP shutdown
+[ 1556.603678] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_en_event(), name I2SOUT0_GPIO, event 0x8,id=39
+[ 1556.606142] mt8189-audio 11050000.mt8189-afe-pcm: mtk_i2s_hd_en_event(), name I2SOUT0_HD_EN, event 0x8
+
+ acm-dvdd18                       2    2      0 unknown  1800mV     0mA  1800mV  1800mV 
+ acm-pvdd                         2    2      0 unknown 15000mV     0mA 15000mV 15000mV 
+201:static void acm8625p_power_down(void *data)
+388:static int acm8625p_dac_event(struct snd_soc_dapm_widget *w,
+433:		acm8625p_dac_event, SND_SOC_DAPM_PRE_PMD),
+586:	ret = regulator_bulk_enable(ACM8625P_NUM_SUPPLIES,
+610:		ret = devm_add_action_or_reset(dev, acm8625p_power_down,
+695:static void acm8625p_i2c_shutdown(struct i2c_client *i2c)
+700:	acm8625p_power_down(acm8625p);
+723:	.shutdown	= acm8625p_i2c_shutdown,
+
+
+## 同次功放跟踪的拔线测量回捞
+     kworker/0:2-5080    [000] .....  1555.840282: regmap_reg_write: 2-002d reg=4 val=2
+     kworker/0:2-5080    [000] .....  1555.840645: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/0:2-5080    [000] .....  1555.841016: regmap_reg_write: 2-002d reg=0 val=4
+     kworker/0:2-5080    [000] .....  1555.842203: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/0:2-5080    [000] .....  1555.842547: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/0:0-4076    [000] .....  1555.843025: regmap_reg_write: 2-0014 reg=4 val=2
+     kworker/0:0-4076    [000] .....  1555.843185: regmap_reg_write: 2-0014 reg=0 val=3
+     kworker/0:0-4076    [000] .....  1555.843978: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.844134: regmap_reg_write: 2-0014 reg=4 val=3
+     kworker/0:0-4076    [000] .....  1555.844289: regmap_reg_write: 2-0014 reg=0 val=4
+     kworker/0:0-4076    [000] .....  1555.844917: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/0:0-4076    [000] .....  1555.845081: regmap_reg_write: 2-0014 reg=4 val=3
+  HwBinder:727_3-755     [007] .....  1556.598575: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:727_3-755     [007] .....  1556.599878: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.600247: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:727_3-755     [007] .....  1556.600420: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:727_3-755     [007] .....  1556.601024: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.601173: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:727_3-755     [007] .....  1556.601793: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.602653: regmap_reg_write: 2-0014 reg=4 val=2
+  HwBinder:727_3-755     [007] .....  1556.602813: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:727_3-755     [007] .....  1556.603669: regmap_reg_write: 2-002d reg=4 val=2
+[ 1324.529858] [name:spm&][SPM] Suspended for 0.820 seconds
+[ 1324.709390] Resume caused by IRQ 48, type_c_port0-IRQ
+[ 1324.906746] PM: suspend exit
+[ 1361.228269] PM: suspend entry (s2idle)
+[ 1361.329919] PM: suspend exit
+[ 1556.601616] acm8625p 2-0014: DSP shutdown
+[ 1556.602657] acm8625p 2-002d: DSP shutdown
+[ 1643.148093] PM: suspend entry (s2idle)
+[ 1643.273791] PM: suspend exit
+[ 1652.378760] PM: suspend entry (s2idle)
+[ 1652.628069] [name:spm&][SPM] Suspended for 2.492 seconds
+[ 1652.907609] Resume caused by IRQ 273, mtk-pmic-keys
+[ 1652.918633] Resume caused by IRQ 275, mtk-pmic-keys
+[ 1653.012372] PM: suspend exit
+[ 1655.982856] PM: suspend entry (s2idle)
+[ 1656.130194] [name:spm&][SPM] Suspended for 102.622 seconds
+[ 1656.410732] Resume caused by IRQ 48, type_c_port0-IRQ
+[ 1656.531169] PM: suspend exit
+
+跟踪恢复：../kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c:399 [snd_soc_acm8625p]acm8625p_dac_event =_ "DSP shutdown\n"
+
+
+## PDN GPIO 归属与 HDMI 路径只读快照
+[id]
+List of devices attached
+0123456789ABCDEF       device product:vnd_aiot8391p2_64_bsp model:aiot8391p2_64_bsp device:aiot8391p2_64_bsp transport_id:129
+
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+36
+34
+6.1.145-android14-11-gde1f86d44945
+0
+1f5f74cf-d288-4d87-a3b5-868e310efe39
+
+
+[pin]
+gpiochip0: GPIOs 301-511, parent: platform/10005000.pinctrl, pinctrl_mtk_v2:
+ gpio-313 (                    |odm:acm-pvdd        ) out lo 
+ gpio-370 (                    |odm:acm-dvdd18      ) out lo 
+/sys/kernel/debug/pinctrl/10005000.pinctrl-pinctrl_mtk_v2/pinmux-pins:pin 80 (GPIO80): 2-0014 pinctrl_mtk_v2:381 function func0 group GPIO80
+/sys/kernel/debug/pinctrl/10005000.pinctrl-pinctrl_mtk_v2/pinmux-pins:pin 107 (GPIO107): 2-002d pinctrl_mtk_v2:408 function func0 group GPIO107
+lrwxrwxrwx 1 root root 0 2026-09-11 13:33 /sys/bus/i2c/devices/2-0014/driver -> ../../../../../../bus/i2c/drivers/acm8625p
+lrwxrwxrwx 1 root root 0 2026-09-11 13:33 /sys/bus/i2c/devices/2-002d/driver -> ../../../../../../bus/i2c/drivers/acm8625p
+
+
+[audio]
+acm8625p.2-0014/dapm/ACM8628 DAC:ACM8628 DAC: Off  in 0 out 1
+acm8625p.2-0014/dapm/ACM8628 HDMI IN:ACM8628 HDMI IN: Off  in 0 out 1
+acm8625p.2-0014/dapm/ACM8628 Playback:ACM8628 Playback: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 DAC:ACM8625 DAC: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 HDMI IN:ACM8625 HDMI IN: Off  in 0 out 1
+acm8625p.2-002d/dapm/ACM8625 Playback:ACM8625 Playback: Off  in 0 out 1
+ acm-dvdd18                       2    2      0 unknown  1800mV     0mA  1800mV  1800mV 
+ acm-pvdd                         2    2      0 unknown 15000mV     0mA 15000mV 15000mV 
+      state=PlaybackState {state=PAUSED(2), position=54587, buffered position=109949, speed=0.0, updated=182224, actions=7339999, custom actions=[], active item id=18, error=null}
+
+
+[more]
+ gpio-313 (                    |odm:acm-pvdd        ) out lo 
+ gpio-370 (                    |odm:acm-dvdd18      ) out lo 
+ gpio-381 (                    |enable              ) out hi 
+ gpio-408 (                    |enable              ) out hi 
+lrwxrwxrwx 1 root root 0 2026-09-11 13:33 /sys/bus/i2c/devices/2-0014/of_node -> ../../../../../../firmware/devicetree/base/soc/i2c@11b20000/amplifier@14
+lrwxrwxrwx 1 root root 0 2026-09-11 13:33 /sys/bus/i2c/devices/2-002d/of_node -> ../../../../../../firmware/devicetree/base/soc/i2c@11b20000/amplifier@2d
+-r-------- 1 root root 0 2026-09-11 13:33 /sys/kernel/debug/regmap/2-0014/registers
+-r-------- 1 root root 0 2026-09-11 13:33 /sys/kernel/debug/regmap/2-002d/registers
+ls: /sys/module/snd_soc_acm8625p/parameters: No such file or directory
+36:#define DEVICE_STATE_DEEP_SLEEP	0x00
+38:#define DEVICE_STATE_HIZ	0x02
+175:	bool					hdmi_active;
+201:static void acm8625p_power_down(void *data)
+241:		(acm8625p->is_muted && !acm8625p->hdmi_active ?
+388:static int acm8625p_dac_event(struct snd_soc_dapm_widget *w,
+417:			regmap_write(rm, REG_DEVICE_STATE, DEVICE_STATE_HIZ);
+433:		acm8625p_dac_event, SND_SOC_DAPM_PRE_PMD),
+447:	acm->hdmi_active = event == SND_SOC_DAPM_PRE_PMU;
+610:		ret = devm_add_action_or_reset(dev, acm8625p_power_down,
+700:	acm8625p_power_down(acm8625p);
+
+
+## 2026-11-23 刷机后 ADB 回捞及 U7303 定向跟踪准备
+List of devices attached
+0123456789ABCDEF       device product:vnd_aiot8391p2_64_bsp model:aiot8391p2_64_bsp device:aiot8391p2_64_bsp transport_id:35
+
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+36
+14
+34
+Linux localhost 6.1.145-android14-11-gde1f86d44945 #1 SMP PREEMPT Thu Jan  1 00:00:00 UTC 1970 aarch64 Toybox
+0
+cf34f152-b722-45b8-98c4-44cefa45117a
+0
+
+
+[   30.765470] PM: suspend entry (s2idle)
+[   30.816679] [name:spm&][SPM] suspend start 2026-09-13 04:33:26.587830 UTC;android time 2026-09-13 04:33:26.587830
+[   30.908276] [name:spm&][SPM] Suspended for 33.730 seconds
+[   31.177895] Resume caused by IRQ 273, mtk-pmic-keys
+[   31.296112] [name:spm&][SPM] suspend end 2026-09-13 04:34:00.809112 UTC;android time 2026-09-13 04:34:00.809112
+[   31.297556] PM: suspend exit
+[   41.531292] PM: suspend entry (s2idle)
+[   41.578794] [name:spm&][SPM] suspend start 2026-09-13 04:34:11.91796 UTC;android time 2026-09-13 04:34:11.91796
+[   41.664556] [name:spm&][SPM] Suspended for 12.533 seconds
+[   41.911524] Resume caused by IRQ 48, type_c_port0-IRQ
+[   41.952266] [name:spm&][SPM] suspend end 2026-09-13 04:34:24.10249 UTC;android time 2026-09-13 04:34:24.10249
+[   41.953779] PM: suspend exit
+[   42.317138] android_work: sent uevent USB_STATE=CONFIGURED
+[  171.246649] android_work: sent uevent USB_STATE=CONFIGURED
+[  171.740092] android_work: sent uevent USB_STATE=CONFIGURED
+[  179.742296] android_work: sent uevent USB_STATE=CONFIGURED
+[  180.221486] android_work: sent uevent USB_STATE=CONFIGURED
+[  211.095687] android_work: sent uevent USB_STATE=CONFIGURED
+[  211.616100] android_work: sent uevent USB_STATE=CONFIGURED
+[  220.098811] android_work: sent uevent USB_STATE=CONFIGURED
+[  220.916894] android_work: sent uevent USB_STATE=CONFIGURED
+[  223.080557] android_work: sent uevent USB_STATE=CONFIGURED
+[  223.639466] android_work: sent uevent USB_STATE=CONFIGURED
+[  224.444675] android_work: sent uevent USB_STATE=CONFIGURED
+[  224.656034] android_work: sent uevent USB_STATE=CONFIGURED
+[  225.640090] android_work: sent uevent USB_STATE=CONFIGURED
+[  225.910418] android_work: sent uevent USB_STATE=CONFIGURED
+[  226.452460] android_work: sent uevent USB_STATE=CONFIGURED
+[  359.662886] android_work: sent uevent USB_STATE=CONFIGURED
+[  360.284890] PM: suspend entry (s2idle)
+[  360.333653] [name:spm&][SPM] suspend start 2026-09-13 04:39:42.391635 UTC;android time 2026-09-13 04:39:42.391635
+[  360.570872] [name:spm&][SPM] suspend end 2026-09-13 04:39:42.628855 UTC;android time 2026-09-13 04:39:42.628855
+[  360.572982] PM: suspend exit
+[  362.378920] PM: suspend entry (s2idle)
+[  362.409129] [name:spm&][SPM] suspend start 2026-09-13 04:39:44.467112 UTC;android time 2026-09-13 04:39:44.467112
+[  362.618207] [name:spm&][SPM] Suspended for 128.280 seconds
+[  362.886429] Resume caused by IRQ 48, type_c_port0-IRQ
+[  363.004341] [name:spm&][SPM] suspend end 2026-09-13 04:41:53.354727 UTC;android time 2026-09-13 04:41:53.354727
+[  363.005715] PM: suspend exit
+[  363.365712] android_work: sent uevent USB_STATE=CONFIGURED
+[  373.939470] android_work: sent uevent USB_STATE=CONFIGURED
+[  374.423226] android_work: sent uevent USB_STATE=CONFIGURED
+[  401.689714] android_work: sent uevent USB_STATE=CONFIGURED
+[  402.342290] android_work: sent uevent USB_STATE=CONFIGURED
+[  411.863739] PM: suspend entry (s2idle)
+[  411.905362] [name:spm&][SPM] suspend start 2026-09-13 04:42:42.255747 UTC;android time 2026-09-13 04:42:42.255747
+[  412.002364] [name:spm&][SPM] Suspended for 0.000 seconds
+[  412.284955] Resume caused by IRQ 251, mtk-kpd
+[  412.395113] [name:spm&][SPM] suspend end 2026-09-13 04:42:42.757257 UTC;android time 2026-09-13 04:42:42.757257
+[  412.396481] PM: suspend exit
+[  412.525794] PM: suspend entry (s2idle)
+[  412.553419] [name:spm&][SPM] suspend start 2026-09-13 04:42:42.915564 UTC;android time 2026-09-13 04:42:42.915564
+[  412.760827] [name:spm&][SPM] Suspended for 44.059 seconds
+[  413.047472] Resume caused by IRQ 256, mt6397-rtc
+[  413.148645] [name:spm&][SPM] suspend end 2026-09-13 04:43:27.581889 UTC;android time 2026-09-13 04:43:27.581889
+[  413.150016] PM: suspend exit
+[  413.251690] PM: suspend entry (s2idle)
+[  413.278884] [name:spm&][SPM] suspend start 2026-09-13 04:43:27.712128 UTC;android time 2026-09-13 04:43:27.712128
+[  413.481940] [name:spm&][SPM] Suspended for 35.293 seconds
+[  413.733833] Resume caused by IRQ 48, type_c_port0-IRQ
+[  413.780551] [name:spm&][SPM] suspend end 2026-09-13 04:44:03.519135 UTC;android time 2026-09-13 04:44:03.519135
+[  413.789869] PM: suspend exit
+[  414.101329] android_work: sent uevent USB_STATE=CONFIGURED
+[  422.125650] android_work: sent uevent USB_STATE=CONFIGURED
+[  428.664453] android_work: sent uevent USB_STATE=CONFIGURED
+[  428.719167] PM: suspend entry (s2idle)
+[  428.807622] [name:spm&][SPM] suspend start 2026-09-13 04:44:18.546207 UTC;android time 2026-09-13 04:44:18.546207
+[  428.860438] [name:spm&][SPM] suspend end 2026-09-13 04:44:18.599023 UTC;android time 2026-09-13 04:44:18.599023
+[  428.861800] PM: suspend exit
+[  429.063575] PM: suspend entry (s2idle)
+[  429.101707] [name:spm&][SPM] suspend start 2026-09-13 04:44:18.840291 UTC;android time 2026-09-13 04:44:18.840291
+[  429.310689] [name:spm&][SPM] Suspended for 78.517 seconds
+[  429.594065] Resume caused by IRQ 48, type_c_port0-IRQ
+[  429.696026] [name:spm&][SPM] suspend end 2026-09-13 04:45:37.963772 UTC;android time 2026-09-13 04:45:37.963772
+[  429.698305] PM: suspend exit
+[  429.800674] PM: suspend entry (s2idle)
+[  429.867627] [name:spm&][SPM] suspend start 2026-09-13 04:45:38.135373 UTC;android time 2026-09-13 04:45:38.135373
+[  429.915988] [name:spm&][SPM] suspend end 2026-09-13 04:45:38.183734 UTC;android time 2026-09-13 04:45:38.183734
+[  429.917347] PM: suspend exit
+[  430.467219] android_work: sent uevent USB_STATE=CONFIGURED
+[  433.428655] android_work: sent uevent USB_STATE=CONFIGURED
+[  433.718889] android_work: sent uevent USB_STATE=CONFIGURED
+[  433.785506] PM: suspend entry (s2idle)
+[  433.849896] [name:spm&][SPM] suspend start 2026-09-13 04:45:42.117643 UTC;android time 2026-09-13 04:45:42.117643
+[  433.899680] [name:spm&][SPM] suspend end 2026-09-13 04:45:42.167426 UTC;android time 2026-09-13 04:45:42.167426
+[  433.901039] PM: suspend exit
+[  434.302662] PM: suspend entry (s2idle)
+[  434.330045] [name:spm&][SPM] suspend start 2026-09-13 04:45:42.597790 UTC;android time 2026-09-13 04:45:42.597790
+[  434.537407] [name:spm&][SPM] Suspended for 447.025 seconds
+[  434.777918] Resume caused by IRQ 48, type_c_port0-IRQ
+[  434.855457] [name:spm&][SPM] suspend end 2026-09-13 04:53:10.159753 UTC;android time 2026-09-13 04:53:10.159753
+[  434.866230] PM: suspend exit
+[  435.366528] android_work: sent uevent USB_STATE=CONFIGURED
+[  437.348022] android_work: sent uevent USB_STATE=CONFIGURED
+[  437.775866] android_work: sent uevent USB_STATE=CONFIGURED
+[  439.062721] android_work: sent uevent USB_STATE=CONFIGURED
+[  439.505760] android_work: sent uevent USB_STATE=CONFIGURED
+[  443.853948] android_work: sent uevent USB_STATE=CONFIGURED
+[  448.715139] android_work: sent uevent USB_STATE=CONFIGURED
+[  454.334366] android_work: sent uevent USB_STATE=CONFIGURED
+
+
+  Media button session is null
+[    5.729910] acm8625p 2-002d: acm8625p_i2c_probe(): Start I2C Probe
+[    5.897371] acm8625p 2-0014: acm8625p_i2c_probe(): Start I2C Probe
+[  384.708646] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  385.843029] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  396.226553] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 1, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[  400.112009] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+
+
+478796c9fbb47d6bfa4f9e429b9f89fc80ffa80c9c6e36472bd30303e076d0e0  /vendor_dlkm/lib/modules/snd-soc-acm8625p.ko
+../kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c:346 [snd_soc_acm8625p]acm8625p_trigger =_ "clock start\n"
+../kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c:432 [snd_soc_acm8625p]acm8625p_dac_event =_ "fault regs: CHANNEL=%02x, GLOBAL1=%02x, GLOBAL2=%02x, GLOBAL3=%02x\n"
+../kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c:407 [snd_soc_acm8625p]acm8625p_dac_event =_ "DSP shutdown\n"
+bootreceiver
+mmstat
+slog
+wifi
+  mWakefulness=Asleep
+  mLastSleepReason=power_button
+
+
+45
+1
+(name == "2-002d" || name == "2-0014") && (reg == 0 || reg == 4)
+
+
+## U7303 单颗 Deep Sleep 写入实机确认
+  HwBinder:717_1-745     [005] .....   601.429084: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:717_1-745     [005] .....   601.429703: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:717_1-745     [005] .....   601.429856: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:717_1-745     [005] .....   601.430012: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:717_1-745     [001] .....   601.430667: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:717_1-745     [001] .....   601.430829: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:717_1-745     [001] .....   601.431993: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:717_1-745     [001] .....   601.432900: regmap_reg_write: 2-002d reg=4 val=0
+  HwBinder:717_1-745     [001] .....   601.434039: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:717_1-745     [002] .....   601.436847: regmap_reg_write: 2-0014 reg=4 val=2
+[  601.423350] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[  601.431786] acm8625p 2-002d: DSP shutdown
+[  601.432904] acm8625p 2-002d: Diagnostic DAC deep sleep
+[  601.433663] acm8625p 2-0014: DSP shutdown
+      state=PlaybackState {state=PAUSED(2), position=18984, buffered position=90696, speed=0.0, updated=1379923, actions=7340031, custom actions=[], active item id=1, error=null}
+
+## U7303 测流轮插回回捞
+[  601.432904] acm8625p 2-002d: Diagnostic DAC deep sleep
+[  748.517304] PM: suspend entry (s2idle)
+[  748.819588] PM: suspend entry (s2idle)
+[  748.941958] [name:spm&][SPM] Suspended for 107.906 seconds
+[  749.188365] Resume caused by IRQ 48, type_c_port0-IRQ
+  HwBinder:717_1-745     [005] .....   601.429856: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:717_1-745     [001] .....   601.430829: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:717_1-745     [001] .....   601.432900: regmap_reg_write: 2-002d reg=4 val=0
+  HwBinder:717_1-745     [002] .....   601.436847: regmap_reg_write: 2-0014 reg=4 val=2
+
+## U7304 单颗 Deep Sleep 写入实机确认
+  HwBinder:717_1-745     [004] .....   935.153703: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:717_1-745     [004] .....   935.154650: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.154910: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:717_1-745     [004] .....   935.156011: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:717_1-745     [004] .....   935.157775: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.158046: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:717_1-745     [004] .....   935.160070: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.161471: regmap_reg_write: 2-002d reg=4 val=2
+  HwBinder:717_1-745     [004] .....   935.161766: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.163204: regmap_reg_write: 2-0014 reg=4 val=0
+[  935.147554] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[  935.159748] acm8625p 2-002d: DSP shutdown
+[  935.161485] acm8625p 2-0014: DSP shutdown
+[  935.163211] acm8625p 2-0014: Diagnostic DAC deep sleep
+      state=PlaybackState {state=PAUSED(2), position=6350, buffered position=61970, speed=0.0, updated=1821559, actions=7340031, custom actions=[], active item id=4, error=null}
+
+## U7304 测流轮插回回捞
+[  935.163211] acm8625p 2-0014: Diagnostic DAC deep sleep
+[  993.724572] PM: suspend entry (s2idle)
+[  993.862951] [name:spm&][SPM] Suspended for 278.775 seconds
+[  994.234054] Resume caused by IRQ 48, type_c_port0-IRQ
+[  994.264780] PM: suspend exit
+  HwBinder:717_1-745     [004] .....   935.153703: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:717_1-745     [004] .....   935.154650: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.154910: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:717_1-745     [004] .....   935.156011: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:717_1-745     [004] .....   935.157775: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.158046: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:717_1-745     [004] .....   935.160070: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.161471: regmap_reg_write: 2-002d reg=4 val=2
+  HwBinder:717_1-745     [004] .....   935.161766: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:717_1-745     [004] .....   935.163204: regmap_reg_write: 2-0014 reg=4 val=0
+恢复：0
+../kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c:407 [snd_soc_acm8625p]acm8625p_dac_event =_ "DSP shutdown\n"
+
+
+## 双颗模式实机暂停后的寄存器跟踪
+  HwBinder:691_5-4533    [003] .....  1371.260401: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:691_5-4533    [003] .....  1371.261389: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.261656: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:691_5-4533    [003] .....  1371.261924: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:691_5-4533    [003] .....  1371.262855: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.263116: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:691_5-4533    [003] .....  1371.264823: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.266221: regmap_reg_write: 2-0014 reg=4 val=0
+  HwBinder:691_5-4533    [003] .....  1371.267278: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.268767: regmap_reg_write: 2-002d reg=4 val=0
+[ 1371.254336] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1371.266229] acm8625p 2-0014: Diagnostic DAC deep sleep
+[ 1371.268774] acm8625p 2-002d: Diagnostic DAC deep sleep
+      state=PlaybackState {state=PAUSED(2), position=13526, buffered position=61970, speed=0.0, updated=1370208, actions=7340031, custom actions=[], active item id=4, error=null}
+
+## 双颗 Deep Sleep 测流轮回捞
+[ 1371.266229] acm8625p 2-0014: Diagnostic DAC deep sleep
+[ 1371.268774] acm8625p 2-002d: Diagnostic DAC deep sleep
+[ 1455.818741] PM: suspend entry (s2idle)
+[ 1455.949111] [name:spm&][SPM] Suspended for 90.301 seconds
+[ 1456.230071] Resume caused by IRQ 48, type_c_port0-IRQ
+[ 1456.352967] PM: suspend exit
+  HwBinder:691_5-4533    [003] .....  1371.260401: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:691_5-4533    [003] .....  1371.261389: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.261656: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:691_5-4533    [003] .....  1371.261924: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:691_5-4533    [003] .....  1371.262855: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.263116: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:691_5-4533    [003] .....  1371.264823: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.266221: regmap_reg_write: 2-0014 reg=4 val=0
+  HwBinder:691_5-4533    [003] .....  1371.267278: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:691_5-4533    [003] .....  1371.268767: regmap_reg_write: 2-002d reg=4 val=0
+恢复播放探测：
+  mWakefulness=Asleep
+  mWakefulnessChanging=false
+  Media button session is null
+
+
+## 双颗 Deep Sleep 后本地发声恢复
+     kworker/7:2-6348    [007] .....  2532.725322: regmap_reg_write: 2-0014 reg=0 val=1
+     kworker/7:2-6348    [007] .....  2532.725923: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/7:2-6348    [007] .....  2532.726806: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/7:0-4251    [007] .....  2532.727566: regmap_reg_write: 2-002d reg=4 val=2
+     kworker/7:0-4251    [007] .....  2532.727859: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/7:0-4251    [007] .....  2532.728153: regmap_reg_write: 2-002d reg=0 val=4
+     kworker/7:0-4251    [007] .....  2532.729189: regmap_reg_write: 2-002d reg=0 val=0
+     kworker/7:0-4251    [007] .....  2532.729476: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/7:2-6348    [007] .....  2532.729885: regmap_reg_write: 2-0014 reg=4 val=2
+     kworker/7:2-6348    [007] .....  2532.730022: regmap_reg_write: 2-0014 reg=0 val=3
+     kworker/7:2-6348    [007] .....  2532.730712: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/7:2-6348    [007] .....  2532.730884: regmap_reg_write: 2-0014 reg=4 val=3
+     kworker/7:2-6348    [007] .....  2532.731035: regmap_reg_write: 2-0014 reg=0 val=4
+     kworker/7:2-6348    [007] .....  2532.731614: regmap_reg_write: 2-0014 reg=0 val=0
+     kworker/7:2-6348    [007] .....  2532.731770: regmap_reg_write: 2-0014 reg=4 val=3
+  HwBinder:691_5-4533    [007] .....  2542.059712: regmap_reg_write: 2-002d reg=0 val=4
+  HwBinder:691_5-4533    [005] .....  2542.060451: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:691_5-4533    [005] .....  2542.060615: regmap_reg_write: 2-002d reg=4 val=f
+  HwBinder:691_5-4533    [005] .....  2542.060788: regmap_reg_write: 2-0014 reg=0 val=4
+  HwBinder:691_5-4533    [005] .....  2542.061422: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:691_5-4533    [006] .....  2542.061582: regmap_reg_write: 2-0014 reg=4 val=f
+  HwBinder:691_5-4533    [006] .....  2542.061985: regmap_reg_write: 2-0014 reg=0 val=0
+  HwBinder:691_5-4533    [004] .....  2542.062979: regmap_reg_write: 2-0014 reg=4 val=0
+  HwBinder:691_5-4533    [006] .....  2542.063961: regmap_reg_write: 2-002d reg=0 val=0
+  HwBinder:691_5-4533    [006] .....  2542.064776: regmap_reg_write: 2-002d reg=4 val=0
+[ 2532.493717] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 1, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[ 2542.053858] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[ 2542.062986] acm8625p 2-0014: Diagnostic DAC deep sleep
+[ 2542.064780] acm8625p 2-002d: Diagnostic DAC deep sleep
+      state=PlaybackState {state=PAUSED(2), position=22001, buffered position=61970, speed=0.0, updated=2633303, actions=7340031, custom actions=[], active item id=4, error=null}
+
+## 双颗 Deep Sleep 后 HDMI 输入音频
+     kworker/0:0-3948    [000] .....  2944.878066: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/0:2-6729    [000] .....  2944.880302: regmap_reg_write: 2-0014 reg=4 val=2
+     kworker/0:2-6729    [000] .....  2944.881843: regmap_reg_write: 2-0014 reg=4 val=3
+     kworker/0:2-6729    [000] .....  2944.883109: regmap_reg_write: 2-0014 reg=4 val=3
+          writer-4466    [006] .....  3148.473205: regmap_reg_write: 2-002d reg=4 val=3
+          writer-4466    [006] .....  3148.475282: regmap_reg_write: 2-0014 reg=4 val=3
+     kworker/5:1-119     [005] .....  3148.484411: regmap_reg_write: 2-002d reg=4 val=3
+     kworker/5:0-6406    [005] .....  3148.485004: regmap_reg_write: 2-0014 reg=4 val=3
+  HwBinder:691_4-1122    [004] .....  3149.632250: regmap_reg_write: 2-002d reg=4 val=3
+  HwBinder:691_4-1122    [004] .....  3149.633226: regmap_reg_write: 2-0014 reg=4 val=3
+     kworker/0:2-6729    [000] .....  3187.489527: regmap_reg_write: 2-0014 reg=4 val=f
+     kworker/0:2-6729    [000] .....  3187.491609: regmap_reg_write: 2-002d reg=4 val=f
+     kworker/0:2-6729    [000] .....  3187.496085: regmap_reg_write: 2-0014 reg=4 val=0
+     kworker/0:2-6729    [000] .....  3187.498286: regmap_reg_write: 2-002d reg=4 val=0
+[ 2944.513763] mt8189-mt6359p sound: HDMI audio keepalive on
+[ 3148.479569] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 3149.626329] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 3187.496095] acm8625p 2-0014: Diagnostic DAC deep sleep
+[ 3187.498296] acm8625p 2-002d: Diagnostic DAC deep sleep
+[ 3187.505307] mt8189-mt6359p sound: HDMI audio keepalive off
+恢复诊断参数：0
+
+
+## 正式固件两场景实机验收
+List of devices attached
+0123456789ABCDEF       device product:vnd_aiot8391p2_64_bsp model:aiot8391p2_64_bsp device:aiot8391p2_64_bsp transport_id:53
+
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+6.1.145-android14-11-gde1f86d44945
+1
+787dd055c0a7eef583cd83fe9866481e18a9bf8373c800e4d14222917eb557fd  /vendor_dlkm/lib/modules/snd-soc-acm8625p.ko
+-r--r--r-- 1 root root 0 2026-09-13 09:52 /proc/device-tree/soc/i2c@11b20000/amplifier@14/acme,deep-sleep-on-idle
+-r--r--r-- 1 root root 0 2026-09-13 09:52 /proc/device-tree/soc/i2c@11b20000/amplifier@2d/acme,deep-sleep-on-idle
+[  313.125773] PM: suspend entry (s2idle)
+[  313.268016] [name:spm&][SPM] Suspended for 88.464 seconds
+[  313.553187] Resume caused by IRQ 48, type_c_port0-IRQ
+[  355.430867] PM: suspend entry (s2idle)
+[  355.577376] [name:spm&][SPM] Suspended for 44.850 seconds
+[  355.846384] Resume caused by IRQ 256, mt6397-rtc
+[  356.067234] PM: suspend entry (s2idle)
+[  356.309111] [name:spm&][SPM] Suspended for 33.822 seconds
+[  356.605133] Resume caused by IRQ 48, type_c_port0-IRQ
+
+
+[  300.823503] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  304.254198] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  305.491878] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  307.376479] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  308.598082] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  311.863766] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  313.105966] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  313.171343] [name:spm&][SPM] suspend start 2026-09-13 09:48:08.943229 UTC;android time 2026-09-13 09:48:08.943229
+[  313.672803] [name:spm&][SPM] suspend end 2026-09-13 09:49:37.920613 UTC;android time 2026-09-13 09:49:37.920613
+[  325.821197] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  327.042365] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  334.244895] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  335.371777] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  339.607019] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 1, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[  350.065083] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[  354.180770] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  355.405711] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  355.475009] [name:spm&][SPM] suspend start 2026-09-13 09:50:19.722817 UTC;android time 2026-09-13 09:50:19.722817
+[  355.963391] [name:spm&][SPM] suspend end 2026-09-13 09:51:05.73370 UTC;android time 2026-09-13 09:51:05.73370
+[  356.097305] [name:spm&][SPM] suspend start 2026-09-13 09:51:05.207284 UTC;android time 2026-09-13 09:51:05.207284
+[  356.701912] [name:spm&][SPM] suspend end 2026-09-13 09:51:39.645907 UTC;android time 2026-09-13 09:51:39.645907
+09-13 09:43:14.503  1055  1083 I screen_toggled: 1
+09-13 09:43:14.879  1055  1073 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+09-13 09:43:26.354  1055  1055 I screen_toggled: 0
+09-13 09:47:34.006  1055  1055 I screen_toggled: 1
+09-13 09:47:35.790  1055  1866 I wm_set_keyguard_shown: [0,1,0,1,0,keyguardGoingAway]
+09-13 09:47:36.334  1055  1372 I wm_set_keyguard_shown: [0,0,0,1,0,setKeyguardShown]
+09-13 09:48:00.406  1055  1055 I screen_toggled: 0
+09-13 09:48:00.432  1055  1073 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+09-13 09:48:00.433  1055  1073 I wm_set_keyguard_shown: [2,1,0,0,0,setKeyguardShown]
+09-13 09:48:01.578  1055  1055 I screen_toggled: 1
+09-13 09:48:02.966  1055  1073 I wm_set_keyguard_shown: [0,1,0,1,0,keyguardGoingAway]
+09-13 09:48:02.978  1055  1073 I wm_set_keyguard_shown: [2,1,0,1,0,keyguardGoingAway]
+09-13 09:48:03.099  1055  2437 I wm_set_keyguard_shown: [0,0,0,1,0,setKeyguardShown]
+09-13 09:48:03.100  1055  2437 I wm_set_keyguard_shown: [2,0,0,1,0,setKeyguardShown]
+09-13 09:48:07.868  1055  1055 I screen_toggled: 0
+09-13 09:48:07.881  1055  1299 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+09-13 09:49:48.100  1055  1055 I screen_toggled: 1
+09-13 09:49:49.483  1055  1074 I wm_set_keyguard_shown: [0,1,0,1,0,keyguardGoingAway]
+09-13 09:49:50.027  1055  1409 I wm_set_keyguard_shown: [0,0,0,1,0,setKeyguardShown]
+09-13 09:50:18.589  1055  1055 I screen_toggled: 0
+09-13 09:50:18.602  1055  1426 I wm_set_keyguard_shown: [0,1,0,0,0,setKeyguardShown]
+
+
+## 正式版音频回归日志
+[  916.521290] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 1, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[  918.073595] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 1, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1014.589574] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1025.114556] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 1, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1025.239471] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL2 cmd 0, irq_id 2, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1092.871959] mt8189-audio 11050000.mt8189-afe-pcm: mt8189_fe_trigger(), DL3 cmd 0, irq_id 3, is_afe_need_triggered 1, no_period_wakeup 0
+[ 1144.462331] mt8189-mt6359p sound: HDMI audio keepalive on
+[ 1195.631163] mt8189-mt6359p sound: HDMI audio keepalive off

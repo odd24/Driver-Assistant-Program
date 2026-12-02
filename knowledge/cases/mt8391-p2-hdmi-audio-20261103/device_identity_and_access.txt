@@ -1,0 +1,9 @@
+16
+36
+14
+34
+alps/vnd_aiot8391p2_64_bsp/aiot8391p2_64_bsp:16/BP2A.250605.031.A3/mp5V432:userdebug/test-keys
+Linux localhost 6.1.145-android14-11-gde1f86d44945 #1 SMP PREEMPT Thu Jan  1 00:00:00 UTC 1970 aarch64 Toybox
+cat: /sys/class/lt6911_ctrl/lt6911_ctrl: Permission denied
+cat: /proc/asound/pcm: Permission denied
+dmesg: klogctl: Permission denied

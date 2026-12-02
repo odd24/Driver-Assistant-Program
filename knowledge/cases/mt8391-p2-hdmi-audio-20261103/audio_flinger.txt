@@ -1,0 +1,500 @@
+Start begin: 09-12 09:13:41.867
+Start end:   09-12 09:13:47.563
+Now:         09-12 09:33:47.579
+Notification Clients:
+   pid    uid  name
+   720   1041  audioserver
+   868   1047  cameraserver
+   899   1013  media
+  1046   1000  android.uid.system
+  1475  10086  android.uid.systemui
+Global session refs:
+  session  cnt     pid    uid  name
+      105    1    1475  10086  android.uid.systemui
+      113    1    1046   1000  android.uid.system
+Hardware status: 0
+Vibrator infos(size=0):
+Bluetooth latency modes are enabled
+
+ ## BEGIN thread dump 
+
+Output thread 0xb400006ffea7f6b0, name AudioOut_D, tid 1015, type 0 (MIXER):
+  I/O handle: 13
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 8192 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1024
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006db9f87ad0 flags 0x2 (AUDIO_OUTPUT_FLAG_PRIMARY)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   09-12 09:13:44.095 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+
+Output thread 0xb400006ffe8166b0, name AudioOut_15, tid 1016, type 0 (MIXER):
+  I/O handle: 21
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 2048
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 16384 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=5241 disc=7 cold=0 nRdy=0 err=11 rate=0.999999 jitterMs(ave=6.10577e-05 std=0.0657716 min=-0.165102 max=0.158948) localSR(48000, 1.42223e-10) correctedJitterMs(ave=1.08274e-05 std=0.00864713 min=-0.0940137 max=0.129384)
+  Timestamp corrected: no
+  Last write occurred (msecs): 606241
+  Process time ms stats: ave=0.786593 std=0.235783 min=0.197077 max=4.14554
+  Hal write jitter ms stats: ave=-0.43107 std=44.3362 min=-41.6698 max=64.337
+  Threadloop write latency stats: ave=139.26 std=31.7193 min=-1973.4 max=169.292
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 2048
+  Total writes: 5059
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006db9f88070 flags 0x8 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+  Frames written: 10360832
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history (resolution: 1000.0 ms):
+       09-12 09:20:38.027: [  -78.7  -77.4  -52.9  -43.5  -46.6  -51.4  -52.6  -52.5  -53.3  -52.8
+       09-12 09:20:47.985:    -52.4  -53.2  -52.8  -53.1  -52.5  -51.9  -51.8  -52.0  -51.8  -51.5
+       09-12 09:20:57.985:    -52.2  -51.8  -52.2  -52.9  -53.5  -51.8  -51.8  -51.9  -51.5  -51.5
+       09-12 09:21:07.985:    -51.2  -51.9  -51.7  -51.9  -51.8  -54.8 ] sum(13.9)
+       09-12 09:21:16.826: [  -52.1  -51.7  -51.6  -51.6  -51.7  -51.6  -51.6  -51.6  -51.8  -52.4
+       09-12 09:21:26.784:    -52.6  -52.6  -52.0  -51.6  -51.7  -51.7  -51.6  -51.1  -51.7  -51.5
+       09-12 09:21:36.784:    -51.8  -52.1  -51.1  -51.9  -51.5  -51.4  -51.8  -51.5  -51.3  -51.8
+       09-12 09:21:46.784:    -51.8  -51.8  -52.3  -51.4  -51.1  -50.9  -51.4  -51.1  -51.3  -51.0
+       09-12 09:21:56.786:    -51.0  -50.8  -51.5  -50.9  -51.5  -51.5  -51.1  -51.3  -51.0  -51.2
+       09-12 09:22:06.784:    -51.0  -50.8  -50.8  -51.7  -51.0  -50.7  -51.3  -50.7  -51.4  -51.3
+       09-12 09:22:16.784:    -51.3  -50.8  -50.8  -50.9  -51.5  -50.9  -51.3  -51.1  -51.1  -51.4
+       09-12 09:22:26.784:    -51.0  -51.1  -50.9  -51.0  -51.0  -51.1  -52.5  -51.9  -53.9  -55.2
+       09-12 09:22:36.785:    -54.3  -54.4  -54.9  -55.4  -54.7  -53.9  -54.7  -56.1  -53.4  -53.5
+       09-12 09:22:46.784:    -56.5  -54.0  -53.6  -54.3  -54.9  -55.2  -54.7  -55.1  -56.9  -54.2
+       09-12 09:22:56.784:    -52.0  -51.4  -51.6  -51.7  -51.5  -51.2  -51.5  -51.5  -51.3  -51.6
+       09-12 09:23:06.829:    -51.2  -51.8  -51.6  -51.6  -51.8  -51.5  -51.3  -51.8  -51.9  -51.6
+       09-12 09:23:16.871:    -52.9  -51.7  -51.3  -50.7  -51.5  -51.1  -51.1  -51.1  -50.9  -50.8
+       09-12 09:23:26.810:    -51.4  -51.2  -51.4  -51.5  -51.2  -51.3  -51.1  -51.0  -51.0  -50.9
+       09-12 09:23:36.809:    -51.0  -51.2  -51.9  -52.3
+      Signal power history (resolution: 50.0 ms):
+       09-12 09:23:32.113:    -52.1  -50.8  -52.7  -55.1  -51.9  -53.7  -52.5  -52.9  -56.1  -52.3
+       09-12 09:23:32.538:    -53.1  -52.2  -48.9  -51.6  -50.8  -52.9  -51.1  -52.0  -54.1  -49.8
+       09-12 09:23:32.965:    -53.0  -50.7  -51.5  -53.3  -50.5  -52.4  -51.2  -50.9  -53.4  -51.2
+       09-12 09:23:33.393:    -54.0  -52.4  -52.3  -52.3  -50.4  -53.3  -51.3  -51.1  -54.0  -51.0
+       09-12 09:23:33.818:    -52.6  -48.4  -51.9  -55.5  -54.8  -50.5  -50.4  -50.5  -53.9  -51.2
+       09-12 09:23:34.246:    -54.3  -53.7  -51.1  -51.1  -50.5  -53.7  -52.6  -50.2  -52.6  -50.9
+       09-12 09:23:34.673:    -52.8  -50.1  -52.3  -54.6  -52.0  -51.7  -52.8  -53.0  -56.2  -49.7
+       09-12 09:23:35.098:    -50.6  -51.8  -51.2  -54.2  -51.0  -52.8  -50.3  -49.3  -52.1  -51.6
+       09-12 09:23:35.526:    -52.6  -51.4  -50.2  -53.8  -51.3  -52.5  -52.0  -52.0  -54.0  -51.6
+       09-12 09:23:35.951:    -52.1  -50.8  -52.1  -51.7  -50.7  -51.5  -50.9  -49.5  -53.9  -50.6
+       09-12 09:23:36.379:    -52.9  -49.9  -51.4  -53.6  -52.3  -52.6  -50.6  -52.2  -55.2  -49.7
+       09-12 09:23:36.806:    -52.3  -50.5  -52.3  -53.2  -50.2  -52.7  -56.8  -51.1  -51.8  -50.8
+       09-12 09:23:37.231:    -53.9  -51.7  -50.1  -53.5  -50.3  -51.3  -50.9  -50.8  -54.5  -50.4
+       09-12 09:23:37.657:    -52.7  -50.3  -51.2  -53.6  -50.4  -52.2  -50.7  -50.9  -54.4  -50.1
+       09-12 09:23:38.084:    -52.5  -50.5  -48.9  -54.1  -51.2  -53.7  -51.3  -51.5  -53.7  -52.4
+       09-12 09:23:38.511:    -53.9  -52.0  -50.8  -51.6  -53.4  -52.8  -52.9  -50.1  -54.4  -54.3
+       09-12 09:23:38.972:    -54.0  -53.4  -52.7  -53.6  -48.5  -54.3  -57.1  -52.5  -51.7  -52.4
+       09-12 09:23:39.472:    -50.7  -48.3  -51.2  -53.1  -52.1  -51.3  -51.4  -51.5  -50.1  -50.5
+       09-12 09:23:39.972:    -50.5  -49.8  -50.0  -49.8  -49.5  -50.3  -50.3  -50.3  -51.2  -65.9 ] sum(7.9)
+
+    -46.6 -|
+    -48.3 -|            *                            *                                                                                                    *                     *      *
+    -50.1 -| *            *    * *  *  *      *          ***      *  * * *       **   * **    *        *  * ** * *    *  * *  *    *  * * ** * *  * ** * *          *    *            *       **********
+    -51.9 -|* * * *  * * *  **    *  **  * ***  ** ** *      *  **  * *   * **     **     ****  **** ** ** *      * ** *  * *  * **  *   *    * *  *    *   * ** * * *        *    ***  * ****          *
+    -53.6 -|     * *  *    *  * *  *    * *    *  *         * **   *    *     **     * *       *    *         * *  *         *      *  *    *    *    *    * *  * *   *** **** * *       *
+    -55.4 -|   *    *                                  **                  *    *                                       *
+    -57.1 -|                                                                                                                    *                                                 *
+    -58.9 -|
+    -60.6 -|
+    -62.4 -|
+    -64.2 -|
+    -65.9 -|                                                                                                                                                                                             *
+    -67.7 -|
+    -69.4 -|
+           |______________________________________________________________________________________________________________________________________________________________________________________________
+
+
+  Thread throttle time (msecs): 356
+  AudioMixer tracks: 59 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   09-12 09:13:44.109 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   09-12 09:16:08.407 AT::add       (0xb400006d69f76730)          57     no     868/   1047     121      19 A  0x000 00000001 00000001  48000  3   1  2  -inf     0     0     0          -30      false 00000000  24576       0 f         0        0      false        false       new
+   09-12 09:16:08.919 AT::remove    (0xb400006d69f76730)          57     no     868/   1047     121      19 S  0x600 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 00004E69  24576       0 f         0        0      false        false  168.05 k
+   09-12 09:16:09.748 AT::add       (0xb400006d69f76730)          57     no     868/   1047     121      19 A  0x200 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 00004E69  24576       0 f         0        0      false        false  168.05 k
+   09-12 09:16:10.375 AT::remove    (0xb400006d69f76730)          57     no     868/   1047     121      19 S  0x600 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 00009CD2  24576       0 f         0        0      false        false  167.32 k
+   09-12 09:16:11.779 AT::add       (0xb400006d69f76730)          57     no     868/   1047     121      19 A  0x200 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 00009CD2  24576       0 f         0        0      false        false  167.32 k
+   09-12 09:16:12.316 AT::remove    (0xb400006d69f76730)          57     no     868/   1047     121      19 S  0x600 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 0000EB3B  24576       0 f         0        0      false        false  166.56 k
+   09-12 09:16:17.746 AT::add       (0xb400006d69f76730)          57     no     868/   1047     121      19 A  0x200 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 0000EB3B  24576       0 f         0        0      false        false  166.56 k
+   09-12 09:16:18.266 AT::remove    (0xb400006d69f76730)          57     no     868/   1047     121      19 S  0x600 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 000139A4  24576       0 f         0        0      false        false  167.51 k
+   09-12 09:16:21.979 AT::add       (0xb400006d69f76730)          57     no     868/   1047     121      19 A  0x000 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 000139A4  24576       0 f         0        0      false        false  167.51 k
+   09-12 09:16:22.490 AT::remove    (0xb400006d69f76730)          57     no     868/   1047     121      19 S  0x600 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 0001880D  24576       0 f         0        0      false        false  168.04 k
+   09-12 09:16:43.983 removeTrack_l (0xb400006d69f76730)          57     no     868/   1047     121      19 T  0x600 00000001 00000001  48000  3   1  2   -30     0     0     0          -30      false 0001880D  24576       0 f         0        0      false        false  168.04 k
+   09-12 09:19:41.539 AT::add       (0xb400006d69f77b50)          58     no    3404/  10126     145      20 A  0x000 00000001 00000003  44100  3   1  2  -inf     0     0     0          -36      false 00000000  22620       0 f         0        0      false        false       new
+   09-12 09:20:07.833 AT::remove    (0xb400006d69f77b50)          58     no    3404/  10126     145      20 P  0x400 00000001 00000003  44100  3   1  2  -inf     0     0     0          -30      false 0011998C  22620   20739 A         0        0      false        false  638.33 k
+   09-12 09:20:37.788 removeTrack_l (0xb400006d69f77b50)          58     no    3404/  10126     145      20 T  0x200 00000001 00000003  44100  3   1  2  -inf     0     0     0          -30      false 0011998C  22620       0 f         0    22620      false        false  168.06 k
+   09-12 09:20:37.943 AT::add       (0xb400006d69f73ef0)          59     no    3404/  10126     145      21 A  0x000 00000001 00000003  44100  3   1  2  -inf     0     0     0          -39      false 00000000  22620    2615 f         0        0      false        false       new
+   09-12 09:21:14.605 AT::remove    (0xb400006d69f73ef0)          59     no    3404/  10126     145      21 A  0x009 00000001 00000003  44100  3   1  2   -42     0     0     0          -42      false 0017F20F  22620       0 A     50993        0      false        false  158.28 k
+   09-12 09:21:16.777 AT::add       (0xb400006d69f73ef0)          59     no    3404/  10126     145      21 A  0x001 00000001 00000003  44100  3   1  2   -42     0     0     0          -42      false 0017F20F  22620       0 f     50993        0      false        false  158.28 k
+   09-12 09:23:40.529 AT::remove    (0xb400006d69f73ef0)          59     no    3404/  10126     145      21 P  0x401 00000001 00000003  44100  3   1  2  -inf     0     0     0          -42      false 00789D82  22620   20738 A     50993        0      false        false  638.31 k
+   09-12 09:28:50.977 removeTrack_l (0xb400006d69f73ef0)          59     no    3404/  10126     145      21 T  0x001 00000001 00000003  44100  3   1  2  -inf     0     0     0          -42      false 00789D82  22620   22620 A     50993        0      false        false  680.98 k
+
+Output thread 0xb400006ffa8626b0, name AudioOut_1D, tid 1018, type 0 (MIXER):
+  I/O handle: 29
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 256
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 2048 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=2404 disc=18 cold=16 nRdy=1 err=113 rate=0.999987 jitterMs(ave=0.00181004 std=0.0841277 min=-0.044538 max=3.97787) localSR(48000.3, 1.8529e-09) correctedJitterMs(ave=0.0022236 std=0.0250262 min=-0.0349873 max=0.498706)
+  Timestamp corrected: no
+  Last write occurred (msecs): 69639
+  Process time ms stats: ave=0.0788628 std=0.0621635 min=0.051076 max=0.218846
+  Hal write jitter ms stats: ave=3.49923 std=4.16345 min=-0.010846 max=12.0022
+  Threadloop write latency stats: ave=43.0852 std=21.163 min=-238.325 max=76.5992
+  Monopipe write pipe depth stats: ave=1315.95 std=374.481 min=1024 max=2048
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 768
+  Total writes: 1339
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfc
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006db9f87990 flags 0x4 (AUDIO_OUTPUT_FLAG_FAST)
+  Frames written: 1028352
+  Suspended frames: 0
+  PipeSink frames written: 1028352
+  Hal stream dump:
+      Signal power history (resolution: 1000.0 ms):
+       09-12 09:15:11.028: [  -66.2 ] sum(-16.3)
+       09-12 09:15:13.783: [  -73.2 ] sum(-23.3)
+       09-12 09:16:47.879: [  -73.2 ] sum(-23.3)
+       09-12 09:16:57.606: [  -73.2 ] sum(-23.3)
+       09-12 09:18:54.917: [  -66.2 ] sum(-16.3)
+       09-12 09:18:58.997: [  -73.2 ] sum(-23.3)
+       09-12 09:19:25.385: [  -73.2  -73.2 ] sum(-20.3)
+       09-12 09:19:29.211: [  -73.2 ] sum(-23.3)
+       09-12 09:20:07.675: [  -73.2 ] sum(-23.3)
+       09-12 09:21:05.410: [  -73.2 ] sum(-23.3)
+       09-12 09:21:07.759: [  -73.2 ] sum(-23.3)
+       09-12 09:21:19.033: [  -73.2 ] sum(-23.3)
+       09-12 09:21:23.450: [  -73.2 ] sum(-23.3)
+       09-12 09:21:29.747: [  -73.2 ] sum(-23.3)
+       09-12 09:21:42.553: [  -73.2 ] sum(-23.3)
+       09-12 09:23:40.350: [  -73.2 ] sum(-23.3)
+       09-12 09:32:35.362: [  -66.2 ] sum(-16.3)
+       09-12 09:32:36.855: [  -73.2
+      Signal power history (resolution: 50.0 ms):
+       09-12 09:15:11.028: [  -56.8  -56.1  -65.2  -80.7 ] sum(-16.3)
+       09-12 09:15:13.783: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:16:47.879: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:16:57.606: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:18:54.917: [  -56.8  -56.1  -65.2  -80.7 ] sum(-16.3)
+       09-12 09:18:58.997: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:19:25.385: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:19:26.683: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:19:29.211: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:20:07.675: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:21:05.410: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:21:07.759: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:21:19.033: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:21:23.450: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:21:29.747: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:21:42.553: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:23:40.350: [  -60.1  -94.5 ] sum(-23.3)
+       09-12 09:32:35.362: [  -56.8  -56.1  -65.2  -80.7 ] sum(-16.3)
+       09-12 09:32:36.855: [  -60.1  -94.5 ] sum(-23.3)
+
+    -52.3 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+    -56.1 -|**  |  |  |  |**  |  |  |  |  |  |  |  |  |  |  |  |  |**  |
+    -60.0 -|    |* |* |* |    |* |* |* |* |* |* |* |* |* |* |* |* |    |*
+    -63.8 -|  * |  |  |  |  * |  |  |  |  |  |  |  |  |  |  |  |  |  * |
+    -67.6 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+    -71.5 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+    -75.3 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+    -79.2 -|   *|  |  |  |   *|  |  |  |  |  |  |  |  |  |  |  |  |   *|
+    -83.0 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+    -86.8 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+    -90.7 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+    -94.5 -|    | *| *| *|    | *| *| *| *| *| *| *| *| *| *| *| *|    | *
+    -98.4 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+   -102.2 -|    |  |  |  |    |  |  |  |  |  |  |  |  |  |  |  |  |    |
+           |______________________________________________________________
+
+
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 55 
+  Master mono: off
+  Master balance: 0.000000 (0.000000)
+  FastMixer thread 0xb400006ff69a2f30 tid=1017  FastMixer command=COLD_IDLE writeSequence=8180 framesWritten=1047040
+            numTracks=1 writeErrors=0 underruns=6 overruns=59
+            sampleRate=48000 frameCount=256 measuredWarmup=13 ms, warmupCycles=4
+            mixPeriod=5.33 ms latency=10.29 ms
+  FastMixer Timestamp stats: n=4012 disc=18 cold=0 nRdy=0 err=2 rate=1.00001 jitterMs(ave=0.000786782 std=0.0595504 min=-0.0449737 max=3.99885) localSR(48000.2, 1.79846e-09) correctedJitterMs(ave=0.00101403 std=0.0151775 min=-0.0289737 max=0.311347)
+  Simple moving statistics over last 1.1 seconds:
+    wall clock time in ms per mix cycle:
+      mean=5.27 min=1.98 max=8.73 stddev=0.75
+    raw CPU load in us per mix cycle:
+      mean=187 min=0 max=2379 stddev=202
+  Fast tracks: sMaxFastTracks=8 activeMask=0x1
+  Index Active Full Partial Empty  Recent Ready    Written
+      0    yes  942       0     0    full  1024    1027328
+      1     no  272      16   106   empty     0      72192
+      2     no    0       0     0    full     0          0
+      3     no    0       0     0    full     0          0
+      4     no    0       0     0    full     0          0
+      5     no    0       0     0    full     0          0
+      6     no    0       0     0    full     0          0
+      7     no    0       0     0    full     0          0
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  2 Tracks of which 0 are active
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+    F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00011A00   4512       0 f         0        0      false        false   10.29 t
+       S     55     no    1475/  10086     105      17 S  0x600 00000001 00000003  44100  1   d  4   -27    -6    -6     0          -21      false 0000619B   8329       0 f         0        0      false        false   51.64 k
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   09-12 09:13:44.124 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   09-12 09:15:10.956 AT::add       (0xb400006d69f734e0)    S     55     no    1475/  10086     105      17 A  0x000 00000001 00000003  44100  1   d  4  -inf    -6    -6     0          -21      false 00000000   8329    8329 F         0        0      false        false       new
+   09-12 09:15:11.239 AT::remove    (0xb400006d69f734e0)    S     55     no    1475/  10086     105      17 S  0x600 00000001 00000003  44100  1   d  4   -27    -6    -6     0          -21      false 00002089   8329       0 f         0        0      false        false   48.88 k
+   09-12 09:15:12.181 threadLoop_standby: framesWritten:56832  suspendedFrames:0  monoPipeWritten:56832  monoPipeLeft:1024
+   09-12 09:15:12.181 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 56832  time: 101390622775), ([2]  position: 55048  time: 101399876775), ([3]  position: 56064  time: 101374540698), ([4]  position: 54542  time: 101389307544)
+   09-12 09:15:13.732 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x000 00000001 00000003  48000  1   d  4  -inf    -6    -6     0          -21      false 00000000   4512    4512 F         0        0      false        false       new
+   09-12 09:15:13.909 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 000011A0   4512       0 f         0        0      false        false   10.25 t
+   09-12 09:15:14.894 threadLoop_standby: framesWritten:110592  suspendedFrames:0  monoPipeWritten:110592  monoPipeLeft:1024
+   09-12 09:15:14.894 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 110592  time: 104106010313), ([2]  position: 108818  time: 104113107929), ([3]  position: 109824  time: 104089994775), ([4]  position: 108330  time: 104102918698)
+   09-12 09:16:47.830 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 000011A0   4512       0 F         0*       0      false        false   10.25 t
+   09-12 09:16:48.005 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00002340   4512       0 f         0        0      false        false   10.33 t
+   09-12 09:16:48.983 threadLoop_standby: framesWritten:163584  suspendedFrames:0  monoPipeWritten:163584  monoPipeLeft:768
+   09-12 09:16:48.983 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 163584  time: 198187135473), ([2]  position: 162068  time: 198198597703), ([3]  position: 163584  time: 198187135473), ([4]  position: 161648  time: 198189848473)
+   09-12 09:16:57.554 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00002340   4512       0 F         0*       0      false        false   10.33 t
+   09-12 09:16:57.741 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 000034E0   4512       0 f         0        0      false        false   10.29 t
+   09-12 09:16:58.729 threadLoop_standby: framesWritten:218112  suspendedFrames:0  monoPipeWritten:218112  monoPipeLeft:1024
+   09-12 09:16:58.729 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 218112  time: 207941100550), ([2]  position: 216332  time: 207946443781), ([3]  position: 217344  time: 207925092704), ([4]  position: 215820  time: 207935772935)
+   09-12 09:18:54.844 AT::add       (0xb400006d69f734e0)    S     55     no    1475/  10086     105      17 A  0x200 00000001 00000003  44100  1   d  4   -27    -6    -6     0          -21      false 00002089   8329       0 F         0        0      false        false   48.88 k
+   09-12 09:18:55.132 AT::remove    (0xb400006d69f734e0)    S     55     no    1475/  10086     105      17 S  0x600 00000001 00000003  44100  1   d  4   -27    -6    -6     0          -21      false 00004112   8329       0 f         0        0      false        false   47.76 k
+   09-12 09:18:56.073 threadLoop_standby: framesWritten:274944  suspendedFrames:0  monoPipeWritten:274944  monoPipeLeft:1024
+   09-12 09:18:56.073 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 274944  time: 325281957173), ([2]  position: 273164  time: 325289341711), ([3]  position: 274176  time: 325265915249), ([4]  position: 272656  time: 325278747249)
+   09-12 09:18:58.947 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 000034E0   4512       0 F         0*       0      false        false   10.29 t
+   09-12 09:18:59.123 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00004680   4512       0 f         0        0      false        false   10.29 t
+   09-12 09:19:00.101 threadLoop_standby: framesWritten:327936  suspendedFrames:0  monoPipeWritten:327936  monoPipeLeft:768
+   09-12 09:19:00.101 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 327936  time: 329304881481), ([2]  position: 326414  time: 329316234865), ([3]  position: 327936  time: 329304881481), ([4]  position: 326160  time: 329310910404)
+   09-12 09:19:25.329 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00004680   4512       0 F         0*       0      false        false   10.29 t
+   09-12 09:19:25.522 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00005820   4512       0 f         0        0      false        false   10.42 t
+   09-12 09:19:26.505 threadLoop_standby: framesWritten:382464  suspendedFrames:0  monoPipeWritten:382464  monoPipeLeft:1024
+   09-12 09:19:26.505 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 382464  time: 355717489405), ([2]  position: 380682  time: 355725119021), ([3]  position: 381696  time: 355701551482), ([4]  position: 380172  time: 355714472867)
+   09-12 09:19:26.631 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00005820   4512       0 F         0*       0      false        false   10.42 t
+   09-12 09:19:26.809 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 000069C0   4512       0 f         0        0      false        false   10.29 t
+   09-12 09:19:27.786 threadLoop_standby: framesWritten:435456  suspendedFrames:0  monoPipeWritten:435456  monoPipeLeft:768
+   09-12 09:19:27.786 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 435456  time: 356990062174), ([2]  position: 433936  time: 357002045021), ([3]  position: 435456  time: 356990062174), ([4]  position: 433678  time: 356996697482)
+   09-12 09:19:29.148 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 000069C0   4512       0 F         0*       0      false        false   10.29 t
+   09-12 09:19:29.347 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00007B60   4512       0 f         0        0      false        false   10.33 t
+   09-12 09:19:30.331 threadLoop_standby: framesWritten:489984  suspendedFrames:0  monoPipeWritten:489984  monoPipeLeft:1024
+   09-12 09:19:30.331 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 489984  time: 359543723944), ([2]  position: 488204  time: 359551199482), ([3]  position: 489216  time: 359527724405), ([4]  position: 487688  time: 359540488713)
+   09-12 09:20:07.645 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00007B60   4512       0 F         0*       0      false        false   10.33 t
+   09-12 09:20:07.799 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x601 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00008D00   4512       0 f         0        0      false        false   10.42 t
+   09-12 09:20:08.786 threadLoop_standby: framesWritten:543744  suspendedFrames:0  monoPipeWritten:543744  monoPipeLeft:1024
+   09-12 09:20:08.786 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 543744  time: 397998371715), ([2]  position: 541966  time: 398004337638), ([3]  position: 542976  time: 397982369485), ([4]  position: 541458  time: 397993746331)
+   09-12 09:21:05.378 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x201 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00008D00   4512       0 F         0*       0      false        false   10.42 t
+   09-12 09:21:05.536 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00009EA0   4512       0 f         0        0      false        false   10.29 t
+   09-12 09:21:06.521 threadLoop_standby: framesWritten:597504  suspendedFrames:0  monoPipeWritten:597504  monoPipeLeft:1024
+   09-12 09:21:06.521 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 597504  time: 455733437873), ([2]  position: 595728  time: 455739385796), ([3]  position: 596736  time: 455717434103), ([4]  position: 595216  time: 455728700565)
+   09-12 09:21:07.729 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00009EA0   4512       0 F         0*       0      false        false   10.29 t
+   09-12 09:21:07.885 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000B040   4512       0 f         0        0      false        false   10.29 t
+   09-12 09:21:08.862 threadLoop_standby: framesWritten:650496  suspendedFrames:0  monoPipeWritten:650496  monoPipeLeft:1024
+   09-12 09:21:08.862 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 650496  time: 458066258642), ([2]  position: 648724  time: 458076585950), ([3]  position: 650496  time: 458066258642), ([4]  position: 648464  time: 458071167565)
+   09-12 09:21:19.004 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000B040   4512       0 F         0*       0      false        false   10.29 t
+   09-12 09:21:19.159 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000C1E0   4512       0 f         0        0      false        false   10.38 t
+   09-12 09:21:20.137 threadLoop_standby: framesWritten:703488  suspendedFrames:0  monoPipeWritten:703488  monoPipeLeft:768
+   09-12 09:21:20.137 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 703488  time: 469340843412), ([2]  position: 701968  time: 469352441489), ([3]  position: 703488  time: 469340843412), ([4]  position: 701710  time: 469347080335)
+   09-12 09:21:23.421 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000C1E0   4512       0 F         0*       0      false        false   10.38 t
+   09-12 09:21:23.584 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000D380   4512       0 f         0        0      false        false   10.25 t
+   09-12 09:21:24.573 threadLoop_standby: framesWritten:758016  suspendedFrames:0  monoPipeWritten:758016  monoPipeLeft:1024
+   09-12 09:21:24.573 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 758016  time: 473784696566), ([2]  position: 756242  time: 473790520105), ([3]  position: 757248  time: 473768654412), ([4]  position: 755730  time: 473779842951)
+   09-12 09:21:29.717 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000D380   4512       0 F         0*       0      false        false   10.25 t
+   09-12 09:21:29.873 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000E520   4512       0 f         0        0      false        false    9.12 t
+   09-12 09:21:30.851 threadLoop_standby: framesWritten:811008  suspendedFrames:0  monoPipeWritten:811008  monoPipeLeft:768
+   09-12 09:21:30.851 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 811008  time: 480055125105), ([2]  position: 809488  time: 480066391028), ([3]  position: 811008  time: 480055125105), ([4]  position: 809268  time: 480061819259)
+   09-12 09:21:42.521 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000E520   4512       0 F         0*       0      false        false    9.12 t
+   09-12 09:21:42.690 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000F6C0   4512       0 f         0        0      false        false   10.33 t
+   09-12 09:21:43.675 threadLoop_standby: framesWritten:865536  suspendedFrames:0  monoPipeWritten:865536  monoPipeLeft:1024
+   09-12 09:21:43.675 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 865536  time: 492887218259), ([2]  position: 863768  time: 492893286336), ([3]  position: 864768  time: 492871163413), ([4]  position: 863250  time: 492882483875)
+   09-12 09:23:40.320 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 0000F6C0   4512       0 F         0*       0      false        false   10.33 t
+   09-12 09:23:40.479 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00010860   4512       0 f         0        0      false        false   10.29 t
+   09-12 09:23:41.454 threadLoop_standby: framesWritten:918528  suspendedFrames:0  monoPipeWritten:918528  monoPipeLeft:768
+   09-12 09:23:41.454 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 918528  time: 610658166882), ([2]  position: 917010  time: 610669431420), ([3]  position: 918528  time: 610658166882), ([4]  position: 916756  time: 610664127267)
+   09-12 09:32:35.299 AT::add       (0xb400006d69f734e0)    S     55     no    1475/  10086     105      17 A  0x200 00000001 00000003  44100  1   d  4   -27    -6    -6     0          -21      false 00004112   8329       0 F         0        0      false        false   47.76 k
+   09-12 09:32:35.571 AT::remove    (0xb400006d69f734e0)    S     55     no    1475/  10086     105      17 S  0x600 00000001 00000003  44100  1   d  4   -27    -6    -6     0          -21      false 0000619B   8329       0 f         0        0      false        false   51.64 k
+   09-12 09:32:36.515 threadLoop_standby: framesWritten:975360  suspendedFrames:0  monoPipeWritten:975360  monoPipeLeft:1024
+   09-12 09:32:36.515 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 975360  time: 1145721635760), ([2]  position: 973578  time: 1145734419683), ([3]  position: 974592  time: 1145705586452), ([4]  position: 972888  time: 1145720039529)
+   09-12 09:32:36.805 AT::add       (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 A  0x200 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00010860   4512       0 F         0*       0      false        false   10.29 t
+   09-12 09:32:36.980 AT::remove    (0xb400006d69f720c0) F1 S     56     no    1046/   1000     113      18 S  0x600 00000001 00000003  48000  1   d  4   -27    -6    -6     0          -21      false 00011A00   4512       0 f         0        0      false        false   10.29 t
+   09-12 09:32:37.957 threadLoop_standby: framesWritten:1028352  suspendedFrames:0  monoPipeWritten:1028352  monoPipeLeft:768
+   09-12 09:32:37.958 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 1028352  time: 1147161878529), ([2]  position: 1026830  time: 1147173929222), ([3]  position: 1028352  time: 1147161878529), ([4]  position: 1026576  time: 1147168617145)
+
+Output thread 0xb400006ff69456b0, name AudioOut_25, tid 1020, type 0 (MIXER):
+  I/O handle: 37
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 8192 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1024
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006db9f87b70 flags 0x8000 (AUDIO_OUTPUT_FLAG_VOIP_RX)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   09-12 09:13:44.138 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+
+ ## BEGIN setParameters dump 
+
+  Rejected setParameters:
+
+  App setParameters:
+
+  System setParameters:
+    09-12 09:14:06.867 UID  1000, 1 KVP received: BT_SCO=off
+    09-12 09:14:06.871 UID  1000, 1 KVP received: BTAudiosuspend=false
+    09-12 09:14:06.871 UID  1000, 1 KVP received: LeAudioSuspended=false
+    09-12 09:14:07.143 UID  1000, 1 KVP received: screen_state=on
+    09-12 09:14:07.151 UID  1000, 1 KVP received: screen_state=on
+    09-12 09:14:19.810 UID  1000, 1 KVP received: screen_state=off
+    09-12 09:15:09.056 UID  1000, 1 KVP received: screen_state=on
+    09-12 09:15:14.183 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:16:47.945 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:16:57.689 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:18:05.237 UID  1000, 1 KVP received: screen_state=off
+    09-12 09:18:53.582 UID  1000, 1 KVP received: screen_state=on
+    09-12 09:21:07.859 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:21:19.126 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:21:23.575 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:21:29.893 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:21:42.628 UID  1000, 1 KVP received: cameraFacing=back
+    09-12 09:23:02.684 UID  1000, 1 KVP received: screen_state=off
+    09-12 09:23:38.440 UID  1000, 1 KVP received: screen_state=on
+    09-12 09:23:50.661 UID  1000, 1 KVP received: screen_state=off
+    09-12 09:32:34.019 UID  1000, 1 KVP received: screen_state=on
+    09-12 09:32:36.953 UID  1000, 1 KVP received: cameraFacing=back
+
+ ## BEGIN misc af dump 
+
+Patches:
+  Patch 12: No software bridge (thread 0x0 => thread 0x0) thread 0xb400006ffeac3ff0 num sinks (1) first device type 00000002
+  Patch 20: No software bridge (thread 0x0 => thread 0x0) thread 0xb400006ffe85aff0 num sinks (1) first device type 00000002
+  Patch 28: No software bridge (thread 0x0 => thread 0x0) thread 0xb400006ffa8a6ff0 num sinks (1) first device type 00000002
+  Patch 36: No software bridge (thread 0x0 => thread 0x0) thread 0xb400006ff6989ff0 num sinks (1) first device type 00000002
+
+Device Effects:
+
+Sound Dose:
+CSD is disabled

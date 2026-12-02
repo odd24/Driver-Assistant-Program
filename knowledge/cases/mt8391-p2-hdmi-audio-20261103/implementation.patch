@@ -1,0 +1,585 @@
+diff --git a/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/acm8625p.dtsi b/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/acm8625p.dtsi
+index 98465a28..44b7c03d 100755
+--- a/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/acm8625p.dtsi
++++ b/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/acm8625p.dtsi
+@@ -73,6 +73,7 @@ acm8625s: amplifier@2d {
+ 		pvdd-supply = <&acm_pvdd>;
+ 
+ 		acme,dsp-config-name = "g520_8625s";
++		acme,hdmi-audio-keepalive;
+ 		status = "okay";
+ 	};
+ 
+@@ -88,6 +89,7 @@ acm8628: amplifier@14 {
+ 		pvdd-supply = <&acm_pvdd>;
+ 
+ 		acme,dsp-config-name = "g520_8628";
++		acme,hdmi-audio-keepalive;
+ 		status = "okay";
+ 	};
+ };
+diff --git a/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/aiot8391p2_64_bsp.dts b/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/aiot8391p2_64_bsp.dts
+index bc6a677f..002ba3fe 100755
+--- a/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/aiot8391p2_64_bsp.dts
++++ b/kernel_device_modules-6.1/arch/arm64/boot/dts/mediatek/aiot8391p2_64_bsp.dts
+@@ -129,6 +129,8 @@ pins-power {
+ &sound {
+ 	/* Shared with LT6911: either consumer may keep the I2S mux powered. */
+ 	i2s-mux-supply = <&i2s_3v3>;
++	/* HDMI data uses the board path; keep the local clock/amp path alive. */
++	mediatek,hdmi-audio-keepalive;
+ };
+ 
+ &chosen {
+diff --git a/kernel_device_modules-6.1/drivers/misc/mediatek/lt6911_control/lt6911.c b/kernel_device_modules-6.1/drivers/misc/mediatek/lt6911_control/lt6911.c
+index a366ad2f..d412f18a 100755
+--- a/kernel_device_modules-6.1/drivers/misc/mediatek/lt6911_control/lt6911.c
++++ b/kernel_device_modules-6.1/drivers/misc/mediatek/lt6911_control/lt6911.c
+@@ -32,6 +32,26 @@ struct lt6911 {
+ /* Also protects the singleton lifetime and all banked I2C transactions. */
+ static DEFINE_MUTEX(lt6911_lock);
+ static struct lt6911 *lt6911_bridge;
++static BLOCKING_NOTIFIER_HEAD(lt6911_notifiers);
++
++int lt6911_register_notifier(struct notifier_block *nb)
++{
++	int ret;
++
++	mutex_lock(&lt6911_lock);
++	ret = blocking_notifier_chain_register(&lt6911_notifiers, nb);
++	if (!ret)
++		nb->notifier_call(nb, lt6911_bridge && lt6911_bridge->type, NULL);
++	mutex_unlock(&lt6911_lock);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(lt6911_register_notifier);
++
++int lt6911_unregister_notifier(struct notifier_block *nb)
++{
++	return blocking_notifier_chain_unregister(&lt6911_notifiers, nb);
++}
++EXPORT_SYMBOL_GPL(lt6911_unregister_notifier);
+ 
+ /* Camera reads a coherent snapshot; it never accesses an unpowered chip. */
+ int lt6911_bridge_get_status(u32 *type, u32 *width, u32 *height)
+@@ -76,6 +96,7 @@ static void lt6911_set_status(struct lt6911 *lt, u32 type, u32 w, u32 h)
+ 	lt->type = type;
+ 	lt->width = w;
+ 	lt->height = h;
++	blocking_notifier_call_chain(&lt6911_notifiers, !!type, NULL);
+ 	lt6911_notify(lt);
+ }
+ 
+diff --git a/kernel_device_modules-6.1/include/linux/lt6911.h b/kernel_device_modules-6.1/include/linux/lt6911.h
+index 633c4278..c6a695be 100755
+--- a/kernel_device_modules-6.1/include/linux/lt6911.h
++++ b/kernel_device_modules-6.1/include/linux/lt6911.h
+@@ -3,8 +3,16 @@
+ #define _LINUX_LT6911_H
+ 
+ #include <linux/types.h>
++#include <linux/notifier.h>
+ 
+ /* Cached video status. Zero dimensions mean no active video, not no bridge. */
+ int lt6911_bridge_get_status(u32 *type, u32 *width, u32 *height);
+ 
++/* Blocking callbacks run under the bridge lock: only queue work, do not
++ * call back into the bridge. Registration also reports the cached state.
++ * The event is boolean video validity, not an HDMI audio-lock indication.
++ */
++int lt6911_register_notifier(struct notifier_block *nb);
++int lt6911_unregister_notifier(struct notifier_block *nb);
++
+ #endif
+diff --git a/kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c b/kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c
+index 9503d4f4..b0bff4cc 100755
+--- a/kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c
++++ b/kernel_device_modules-6.1/sound/soc/codecs/acm8625p/acm8625p.c
+@@ -172,6 +172,7 @@ struct acm8625p_priv {
+ 	int						vol[2];
+ 	bool					is_powered;
+ 	bool					is_muted;
++	bool					hdmi_active;
+ 	bool					supplies_enabled;
+ 
+ 	struct work_struct		work;
+@@ -237,7 +238,8 @@ static void acm8625p_refresh(struct acm8625p_priv *acm8625p)
+ 
+ 	/* Set/clear digital soft-mute */
+ 	regmap_write(rm, REG_DEVICE_STATE,
+-		(acm8625p->is_muted ? DEVICE_STATE_MUTE : 0) |
++		(acm8625p->is_muted && !acm8625p->hdmi_active ?
++		 DEVICE_STATE_MUTE : 0) |
+ 		DEVICE_STATE_PLAY);
+ }
+ 
+@@ -361,6 +363,9 @@ static void do_work(struct work_struct *work)
+ 	dev_dbg(&acm8625p->i2c->dev, "DSP startup\n");
+ 
+ 	mutex_lock(&acm8625p->lock);
++	/* A local PCM start must not reboot an already playing HDMI DSP. */
++	if (acm8625p->is_powered)
++		goto refresh;
+ 	/* We mustn't issue any I2C transactions until the I2S
+ 	 * clock is stable. Furthermore, we must allow a 5ms
+ 	 * delay after the first set of register writes to
+@@ -375,6 +380,7 @@ static void do_work(struct work_struct *work)
+ 		send_cfg(rm, dsp_cfg_default, ARRAY_SIZE(dsp_cfg_default));
+ 
+ 	acm8625p->is_powered = true;
++refresh:
+ 	acm8625p_refresh(acm8625p);
+ 	mutex_unlock(&acm8625p->lock);
+ }
+@@ -428,7 +434,59 @@ static const struct snd_soc_dapm_widget acm8625p_dapm_widgets[] = {
+ 	SND_SOC_DAPM_OUTPUT("OUT")
+ };
+ 
++/* The machine driver enables this source only after the I2S clocks are on.
++ * DAPM then keeps DAC powered independently of the local PCM AIF input.
++ */
++static int acm8625p_hdmi_event(struct snd_soc_dapm_widget *w,
++			      struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
++	struct acm8625p_priv *acm = snd_soc_component_get_drvdata(component);
++
++	mutex_lock(&acm->lock);
++	acm->hdmi_active = event == SND_SOC_DAPM_PRE_PMU;
++	if (acm->is_powered)
++		acm8625p_refresh(acm);
++	mutex_unlock(&acm->lock);
++	if (event == SND_SOC_DAPM_PRE_PMU)
++		schedule_work(&acm->work);
++	return 0;
++}
++
++static const struct snd_soc_dapm_widget acm8625p_hdmi_widgets[] = {
++	{
++		.id = snd_soc_dapm_input,
++		.name = "HDMI IN",
++		.reg = SND_SOC_NOPM,
++		.event = acm8625p_hdmi_event,
++		.event_flags = SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD,
++	},
++};
++
++static const struct snd_soc_dapm_route acm8625p_hdmi_routes[] = {
++	{ "DAC", NULL, "HDMI IN" },
++};
++
++static int acm8625p_component_probe(struct snd_soc_component *component)
++{
++	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(component);
++	int ret;
++
++	if (!device_property_read_bool(component->dev, "acme,hdmi-audio-keepalive"))
++		return 0;
++	ret = snd_soc_dapm_new_controls(dapm, acm8625p_hdmi_widgets,
++				      ARRAY_SIZE(acm8625p_hdmi_widgets));
++	if (ret)
++		return ret;
++	ret = snd_soc_dapm_disable_pin(dapm, "HDMI IN");
++	if (ret)
++		return ret;
++	return snd_soc_dapm_add_routes(dapm, acm8625p_hdmi_routes,
++				     ARRAY_SIZE(acm8625p_hdmi_routes));
++}
++
+ static const struct snd_soc_component_driver soc_codec_dev_acm8625p = {
++	.probe = acm8625p_component_probe,
+ 	.controls			= acm8625p_snd_controls,
+ 	.num_controls		= ARRAY_SIZE(acm8625p_snd_controls),
+ 	.dapm_widgets		= acm8625p_dapm_widgets,
+diff --git a/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-afe-common.h b/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-afe-common.h
+index 83ea3b68..816c09cf 100644
+--- a/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-afe-common.h
++++ b/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-afe-common.h
+@@ -651,6 +651,7 @@ int mt8189_adda_dl_gain_control(bool mute);
+ int mt8189_set_adda_predistortion(int hp_impedance);
+ 
+ int mt8189_afe_set_clk_always_on(struct mtk_base_afe *afe, bool enable);
++int mt8189_i2sout0_hdmi_prepare(struct mtk_base_afe *afe);
+ 
+ /* audio delay*/
+ void mt8189_aud_delay(unsigned long cycles);
+diff --git a/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-dai-i2s.c b/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-dai-i2s.c
+index 57e89866..a35ae206 100755
+--- a/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-dai-i2s.c
++++ b/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-dai-i2s.c
+@@ -1839,6 +1839,41 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
+ 	return ret;
+ }
+ 
++/* P2 uses the same 48 kHz / 32-bit stereo bus as its ACM862x playback.
++ * Caller holds runtime PM and the card DPCM mutex, with I2SOUT0 idle.
++ * DAPM owns all clock enables; this only prepares the normal bus format.
++ */
++int mt8189_i2sout0_hdmi_prepare(struct mtk_base_afe *afe)
++{
++	struct mt8189_afe_private *afe_priv = afe->platform_priv;
++	struct mtk_afe_i2s_priv *priv = afe_priv->dai_priv[MT8189_DAI_I2S_OUT0];
++	struct snd_pcm_hw_params params = { };
++	struct snd_interval *rate, *channels;
++	unsigned int control;
++	int ret;
++
++	if (!priv || priv->share_i2s_id >= 0)
++		return -EINVAL;
++	ret = regmap_read(afe->regmap, ETDM_OUT0_CON0, &control);
++	if (ret)
++		return ret;
++	/* Never reprogram a clock already serving local playback. */
++	if (control & BIT(OUT_REG_ETDM_OUT_EN_SFT))
++		return priv->rate == 48000 ? 0 : -EBUSY;
++	_snd_pcm_hw_params_any(&params);
++	rate = hw_param_interval(&params, SNDRV_PCM_HW_PARAM_RATE);
++	rate->min = rate->max = 48000;
++	channels = hw_param_interval(&params, SNDRV_PCM_HW_PARAM_CHANNELS);
++	channels->min = channels->max = 2;
++	snd_mask_none(hw_param_mask(&params, SNDRV_PCM_HW_PARAM_FORMAT));
++	snd_mask_set_format(hw_param_mask(&params, SNDRV_PCM_HW_PARAM_FORMAT),
++			    SNDRV_PCM_FORMAT_S32_LE);
++	priv->mclk_rate = 48000 * 256;
++	priv->mclk_apll = mt8189_get_apll_by_rate(afe, priv->mclk_rate);
++	return mtk_dai_i2s_config(afe, &params, MT8189_DAI_I2S_OUT0);
++}
++EXPORT_SYMBOL_GPL(mt8189_i2sout0_hdmi_prepare);
++
+ static int mt8189_dai_i2s_clk_ao_config(struct mtk_base_afe *afe, int i2s_id,
+ 				bool enable)
+ {
+diff --git a/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-mt6359p.c b/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-mt6359p.c
+index 4df42907..69b6bd49 100755
+--- a/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-mt6359p.c
++++ b/kernel_device_modules-6.1/sound/soc/mediatek/mt8189/mt8189-mt6359p.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/pm_runtime.h>
++#include <linux/lt6911.h>
+ #include <sound/pcm_params.h>
+ #include <sound/soc.h>
+ 
+@@ -137,6 +138,230 @@ static bool mt8189_has_i2s_mux(struct device *dev)
+ 	return of_property_read_bool(dev->of_node, "i2s-mux-supply");
+ }
+ 
++static const struct snd_soc_dapm_widget mt8189_hdmi_widgets[] = {
++	SND_SOC_DAPM_INPUT("HDMI RX Clock Source"),
++	SND_SOC_DAPM_OUTPUT("HDMI RX Clock Sink"),
++};
++
++static const struct snd_soc_dapm_route mt8189_hdmi_routes[] = {
++	{ "I2SOUT0", NULL, "HDMI RX Clock Source" },
++	{ "HDMI RX Clock Sink", NULL, "I2SOUT0" },
++};
++
++#if IS_REACHABLE(CONFIG_LT6911_CONTROL) && IS_ENABLED(CONFIG_SND_SOC_ACM8625P)
++struct mt8189_hdmi_audio {
++	struct snd_soc_card *card;
++	struct snd_soc_dai *cpu;
++	struct mtk_base_afe *afe;
++	struct device *afe_dev;
++	struct notifier_block notifier;
++	struct delayed_work work;
++	struct mutex lock;
++	bool wanted, active, suspended, stopping, registered;
++};
++
++/* All pin changes use DAPM, so local playback retains its own power paths.
++ * The DPCM mutex serializes bus setup with local FE hw_params/close.
++ */
++static int mt8189_hdmi_audio_set(struct mt8189_hdmi_audio *hdmi, bool on)
++{
++	struct snd_soc_dapm_context *dapm = &hdmi->card->dapm;
++	static const char * const amps[] = { "ACM8625 HDMI IN", "ACM8628 HDMI IN" };
++	int ret = 0, i;
++
++	if (hdmi->active == on)
++		return 0;
++	if (on) {
++		ret = pm_runtime_resume_and_get(hdmi->afe->dev);
++		if (ret < 0)
++			return ret;
++	}
++	snd_soc_dpcm_mutex_lock(hdmi->card);
++	if (on) {
++		ret = mt8189_i2sout0_hdmi_prepare(hdmi->afe);
++		if (ret)
++			goto unlock;
++		ret = snd_soc_dapm_enable_pin(dapm, "HDMI RX Clock Source");
++		if (!ret)
++			ret = snd_soc_dapm_sync(dapm);
++		if (ret)
++			goto rollback;
++		/* The amp's HDMI source starts its DSP only after clocks exist. */
++		for (i = 0; i < ARRAY_SIZE(amps); i++) {
++			ret = snd_soc_dapm_enable_pin(dapm, amps[i]);
++			if (ret)
++				goto rollback;
++		}
++		ret = snd_soc_dapm_sync(dapm);
++		if (ret)
++			goto rollback;
++	} else {
++rollback:
++		/* Stop HDMI amp demand before releasing its clocks. */
++		for (i = 0; i < ARRAY_SIZE(amps); i++)
++			snd_soc_dapm_disable_pin(dapm, amps[i]);
++		snd_soc_dapm_sync(dapm);
++		snd_soc_dapm_disable_pin(dapm, "HDMI RX Clock Source");
++		snd_soc_dapm_sync(dapm);
++	}
++unlock:
++	snd_soc_dpcm_mutex_unlock(hdmi->card);
++	if (!on || ret)
++		pm_runtime_put(hdmi->afe->dev);
++	if (!ret) {
++		hdmi->active = on;
++		dev_info(hdmi->card->dev, "HDMI audio keepalive %s\n", on ? "on" : "off");
++	}
++	return ret;
++}
++
++static void mt8189_hdmi_audio_work(struct work_struct *work)
++{
++	struct mt8189_hdmi_audio *hdmi = container_of(to_delayed_work(work),
++						   struct mt8189_hdmi_audio, work);
++	int ret;
++
++	if (READ_ONCE(hdmi->stopping))
++		return;
++	/* Card unbind frees the DAIs/widgets under this mutex. Do not block
++	 * here: the card remove callback must be able to cancel this work.
++	 */
++	if (!mutex_trylock(&hdmi->card->mutex)) {
++		if (!READ_ONCE(hdmi->stopping))
++			mod_delayed_work(system_wq, &hdmi->work, msecs_to_jiffies(20));
++		return;
++	}
++	if (!hdmi->card->instantiated || READ_ONCE(hdmi->stopping))
++		goto unlock_card;
++	mutex_lock(&hdmi->lock);
++	ret = mt8189_hdmi_audio_set(hdmi, READ_ONCE(hdmi->wanted) &&
++				  !hdmi->suspended && !hdmi->stopping);
++	if (ret)
++		dev_err(hdmi->card->dev, "HDMI audio keepalive failed: %d\n", ret);
++	mutex_unlock(&hdmi->lock);
++unlock_card:
++	mutex_unlock(&hdmi->card->mutex);
++}
++
++static int mt8189_hdmi_audio_notify(struct notifier_block *nb,
++				   unsigned long valid, void *unused)
++{
++	struct mt8189_hdmi_audio *hdmi = container_of(nb, struct mt8189_hdmi_audio, notifier);
++
++	/* Bridge lock is held; never take an ASoC lock here. */
++	WRITE_ONCE(hdmi->wanted, !!valid);
++	mod_delayed_work(system_wq, &hdmi->work, 0);
++	return NOTIFY_OK;
++}
++
++static int mt8189_hdmi_audio_suspend(struct snd_soc_card *card)
++{
++	struct mt8189_hdmi_audio *hdmi = snd_soc_card_get_drvdata(card);
++	int ret;
++
++	if (!hdmi)
++		return 0;
++	mutex_lock(&hdmi->lock);
++	hdmi->suspended = true;
++	mutex_unlock(&hdmi->lock);
++	cancel_delayed_work_sync(&hdmi->work);
++	mutex_lock(&hdmi->lock);
++	ret = mt8189_hdmi_audio_set(hdmi, false);
++	mutex_unlock(&hdmi->lock);
++	return ret;
++}
++
++static int mt8189_hdmi_audio_resume(struct snd_soc_card *card)
++{
++	struct mt8189_hdmi_audio *hdmi = snd_soc_card_get_drvdata(card);
++
++	if (!hdmi)
++		return 0;
++	mutex_lock(&hdmi->lock);
++	hdmi->suspended = false;
++	if (!hdmi->stopping)
++		mod_delayed_work(system_wq, &hdmi->work, 0);
++	mutex_unlock(&hdmi->lock);
++	return 0;
++}
++
++static void mt8189_hdmi_audio_cleanup(void *data)
++{
++	struct mt8189_hdmi_audio *hdmi = data;
++
++	if (!hdmi->registered)
++		return;
++	lt6911_unregister_notifier(&hdmi->notifier);
++	hdmi->registered = false;
++	WRITE_ONCE(hdmi->stopping, true);
++	cancel_delayed_work_sync(&hdmi->work);
++	/* The ASoC remove callback runs after DAPM shutdown and frees widgets
++	 * before calling us. Only release our extra PM/device references here.
++	 */
++	if (hdmi->active) {
++		pm_runtime_put(hdmi->afe_dev);
++		hdmi->active = false;
++	}
++	put_device(hdmi->afe_dev);
++	if (snd_soc_card_get_drvdata(hdmi->card) == hdmi)
++		snd_soc_card_set_drvdata(hdmi->card, NULL);
++}
++
++static int mt8189_hdmi_audio_remove(struct snd_soc_card *card)
++{
++	struct mt8189_hdmi_audio *hdmi = snd_soc_card_get_drvdata(card);
++
++	if (hdmi)
++		mt8189_hdmi_audio_cleanup(hdmi);
++	return 0;
++}
++
++static int mt8189_hdmi_audio_init(struct snd_soc_card *card)
++{
++	struct mt8189_hdmi_audio *hdmi;
++	struct snd_soc_pcm_runtime *rtd;
++	int ret;
++
++	if (!of_property_read_bool(card->dev->of_node, "mediatek,hdmi-audio-keepalive"))
++		return 0;
++	hdmi = devm_kzalloc(card->dev, sizeof(*hdmi), GFP_KERNEL);
++	if (!hdmi)
++		return -ENOMEM;
++	for_each_card_rtds(card, rtd) {
++		if (!strcmp(rtd->dai_link->name, "I2SOUT0")) {
++			hdmi->cpu = asoc_rtd_to_cpu(rtd, 0);
++			break;
++		}
++	}
++	if (!hdmi->cpu)
++		return -ENODEV;
++	hdmi->afe = snd_soc_dai_get_drvdata(hdmi->cpu);
++	hdmi->afe_dev = get_device(hdmi->afe->dev);
++	hdmi->card = card;
++	mutex_init(&hdmi->lock);
++	INIT_DELAYED_WORK(&hdmi->work, mt8189_hdmi_audio_work);
++	hdmi->notifier.notifier_call = mt8189_hdmi_audio_notify;
++	snd_soc_card_set_drvdata(card, hdmi);
++	ret = lt6911_register_notifier(&hdmi->notifier);
++	if (ret) {
++		snd_soc_card_set_drvdata(card, NULL);
++		put_device(hdmi->afe_dev);
++		return ret;
++	}
++	hdmi->registered = true;
++	return devm_add_action_or_reset(card->dev, mt8189_hdmi_audio_cleanup, hdmi);
++}
++#else
++static int mt8189_hdmi_audio_init(struct snd_soc_card *card)
++{
++	return of_property_read_bool(card->dev->of_node,
++				     "mediatek,hdmi-audio-keepalive") ? -EINVAL : 0;
++}
++#define mt8189_hdmi_audio_suspend NULL
++#define mt8189_hdmi_audio_resume NULL
++#define mt8189_hdmi_audio_remove NULL
++#endif
++
+ static int mt8189_i2s_mux_late_probe(struct snd_soc_card *card)
+ {
+ 	int ret;
+@@ -149,8 +374,23 @@ static int mt8189_i2s_mux_late_probe(struct snd_soc_card *card)
+ 	if (ret)
+ 		return dev_err_probe(card->dev, ret, "I2S mux DAPM supply\n");
+ 
+-	return snd_soc_dapm_add_routes(&card->dapm, mt8189_i2s_mux_routes,
+-				     ARRAY_SIZE(mt8189_i2s_mux_routes));
++	ret = snd_soc_dapm_add_routes(&card->dapm, mt8189_i2s_mux_routes,
++				    ARRAY_SIZE(mt8189_i2s_mux_routes));
++	if (ret || !of_property_read_bool(card->dev->of_node,
++					 "mediatek,hdmi-audio-keepalive"))
++		return ret;
++	ret = snd_soc_dapm_new_controls(&card->dapm, mt8189_hdmi_widgets,
++				      ARRAY_SIZE(mt8189_hdmi_widgets));
++	if (ret)
++		return ret;
++	ret = snd_soc_dapm_disable_pin(&card->dapm, "HDMI RX Clock Source");
++	if (ret)
++		return ret;
++	ret = snd_soc_dapm_add_routes(&card->dapm, mt8189_hdmi_routes,
++				    ARRAY_SIZE(mt8189_hdmi_routes));
++	if (ret)
++		return ret;
++	return mt8189_hdmi_audio_init(card);
+ }
+ 
+ 
+@@ -1383,6 +1623,9 @@ static struct snd_soc_card mt8189_mt6359p_soc_card = {
+ 	.name = "mt8189-mt6359p",
+ 	.owner = THIS_MODULE,
+ 	.late_probe = mt8189_i2s_mux_late_probe,
++	.suspend_pre = mt8189_hdmi_audio_suspend,
++	.resume_post = mt8189_hdmi_audio_resume,
++	.remove = mt8189_hdmi_audio_remove,
+ 	.dai_link = mt8189_mt6359p_dai_links,
+ 	.num_links = ARRAY_SIZE(mt8189_mt6359p_dai_links),
+ #if IS_ENABLED(CONFIG_SND_SOC_ACM8625P)
+@@ -1583,11 +1826,13 @@ static int mt8189_mt6359p_dev_probe(struct platform_device *pdev)
+ 	card->dev = &pdev->dev;
+ 
+ 	ret = devm_snd_soc_register_card(&pdev->dev, card);
+-	if (ret)
++	if (ret) {
+ 		dev_info(&pdev->dev, "%s snd_soc_register_card fail %d\n",
+ 			__func__, ret);
++		return ret;
++	}
+ #ifdef MT8189_I2S_CLK_AO
+-	else if (!mt8189_has_i2s_mux(&pdev->dev)) {
++	if (!mt8189_has_i2s_mux(&pdev->dev)) {
+ 		dev_info(&pdev->dev, "%s snd_soc_register_card pss %d\n",
+ 				__func__, ret);
+ 
+@@ -1618,6 +1863,21 @@ static int __maybe_unused mt8189_i2s_mux_resume(struct device *dev)
+ 	return snd_soc_resume(dev);
+ }
+ 
++static int mt8189_hdmi_poweroff(struct device *dev)
++{
++	struct snd_soc_card *card = dev_get_drvdata(dev);
++
++	if (card->instantiated && card->suspend_pre)
++		card->suspend_pre(card);
++	return snd_soc_poweroff(dev);
++}
++
++static void mt8189_mt6359p_shutdown(struct platform_device *pdev)
++{
++	if (of_property_read_bool(pdev->dev.of_node, "mediatek,hdmi-audio-keepalive"))
++		mt8189_hdmi_poweroff(&pdev->dev);
++}
++
+ #if IS_ENABLED(CONFIG_OF)
+ static const struct of_device_id mt8189_mt6359p_dt_match[] = {
+ 	{.compatible = "mediatek,mt8189-mt6359p-sound",},
+@@ -1630,7 +1890,7 @@ static const struct dev_pm_ops mt8189_mt6359p_pm_ops = {
+ 	.resume = pm_sleep_ptr(mt8189_i2s_mux_resume),
+ 	.freeze = pm_sleep_ptr(mt8189_i2s_mux_suspend),
+ 	.thaw = pm_sleep_ptr(mt8189_i2s_mux_resume),
+-	.poweroff = snd_soc_poweroff,
++	.poweroff = mt8189_hdmi_poweroff,
+ 	.restore = snd_soc_resume,
+ };
+ 
+@@ -1643,6 +1903,7 @@ static struct platform_driver mt8189_mt6359p_driver = {
+ 		.pm = &mt8189_mt6359p_pm_ops,
+ 	},
+ 	.probe = mt8189_mt6359p_dev_probe,
++	.shutdown = mt8189_mt6359p_shutdown,
+ };
+ 
+ module_platform_driver(mt8189_mt6359p_driver);

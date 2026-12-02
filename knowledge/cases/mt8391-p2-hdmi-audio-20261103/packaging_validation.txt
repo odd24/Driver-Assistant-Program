@@ -1,0 +1,16 @@
+vnd.target_files.zip PREBUILT_IMAGES/dtbo.img size 8388608
+vnd.target_files.zip VENDOR_DLKM/lib/modules/lt6911.ko matches installed module
+vnd.target_files.zip VENDOR_DLKM/lib/modules/mt8189-mt6359p.ko matches installed module
+vnd.target_files.zip VENDOR_DLKM/lib/modules/snd-soc-acm8625p.ko matches installed module
+vnd.target_files.zip VENDOR_DLKM/lib/modules/snd-soc-mt8189-afe.ko matches installed module
+krn.target_files.zip KERNEL_OBJ/staging/lib/modules/0.0/extra/lt6911.ko matches installed module
+krn.target_files.zip KERNEL_OBJ/staging/lib/modules/0.0/extra/mt8189-mt6359p.ko matches installed module
+krn.target_files.zip KERNEL_OBJ/staging/lib/modules/0.0/extra/snd-soc-acm8625p.ko matches installed module
+krn.target_files.zip KERNEL_OBJ/staging/lib/modules/0.0/extra/snd-soc-mt8189-afe.ko matches installed module
+krn.target_files.zip PREBUILT_IMAGES/dtbo.img size 67312
+krn.target_files.zip VENDOR_DLKM/lib/modules/lt6911.ko matches installed module
+krn.target_files.zip VENDOR_DLKM/lib/modules/mt8189-mt6359p.ko matches installed module
+krn.target_files.zip VENDOR_DLKM/lib/modules/snd-soc-acm8625p.ko matches installed module
+krn.target_files.zip VENDOR_DLKM/lib/modules/snd-soc-mt8189-afe.ko matches installed module
+Modules matched: 4
+Packaged module validation passed

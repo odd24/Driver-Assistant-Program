@@ -1,0 +1,8 @@
+[ptgen-py] MTK_UFS_SUPPORT = yes
+[ptgen-py] combo_emmc_ufs = yes
+[ptgen-py] *******************Arguments*********************
+[ptgen-py] !!!!!!!!!!!!!!!!!!! end !!!!!!!!!!!!!!!!!!!
+[100% 612/612] vnd_images: out/target/product/aiot8391p2_64_bsp/images/vnd.target_files.zip out/target/product/aiot8391p2_64_bsp/images/vnd.dist_files.zip out/target/product/aiot8391p2_64_bsp/images/vnd.otatools.zip out/target/product/aiot8391p2_64_bsp/images/vnd.rsc.xml out/target/product/aiot8391p2_64_bsp/images/usr.rsc.xml out/target/product/aiot8391p2_64_bsp/images/vnd.module-info.json out/target/product/aiot8391p2_64_bsp/images/VendorConfig.mk out/target/product/aiot8391p2_64_bsp/images/ProjectConfig.mk out/target/product/aiot8391p2_64_bsp/images/otatools.zip check-pl-config check-lk-config _dist_vnd_images
+
+#### build completed successfully (15:42 (mm:ss)) ####
+
